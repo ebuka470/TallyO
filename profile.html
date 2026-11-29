@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=theme-color content="#102C3B"><link rel=manifest href=manifest.json><link rel=icon href=assets/logo.svg><link rel=apple-touch-icon href=assets/icons/icon.svg><title>TallyO · Profile</title>
+<link rel=preconnect href=https://fonts.googleapis.com><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel=stylesheet>
+<style>/* ===== SHARED DESIGN SYSTEM ===== */
+:root{--navy:#102C3B;--g:#16865B;--sg:#EAF5EF;--bg:#F6F8FA;--am:#D99A32;--rd:#D9534F;--t:#172B36;--t2:#71808A;--b:#E7ECEF}
+*{box-sizing:border-box;margin:0}button,input,select,textarea{font:inherit;color:inherit}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--t);font-variant-numeric:tabular-nums;overflow-x:hidden;-webkit-text-size-adjust:100%}
+#splash{position:fixed;inset:0;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:99;transition:opacity .4s;text-align:center;padding:24px}
+#splash.x{opacity:0;pointer-events:none}#splash b{font-size:30px}#splash span{opacity:.7;font-size:14px}
+#app{max-width:520px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom));animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--b);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav div{display:flex;max-width:520px;margin:auto}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0;font-size:11px;color:var(--t2);text-decoration:none}nav a.on{color:var(--g);font-weight:600}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1{font-size:22px;line-height:1.25}h2{font-size:18px;margin-bottom:12px}
+h3{font-size:12px;color:var(--t2);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin:24px 0 8px}
+.muted{color:var(--t2);font-size:13px}.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:600;text-decoration:none;flex:none}
+.btn{background:var(--g);color:#fff;border:0;border-radius:14px;padding:13px;font-weight:600;width:100%;min-height:48px;cursor:pointer;margin-top:8px;display:block;text-align:center;text-decoration:none;transition:transform .1s}.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--sg);color:var(--g)}.btn.dan{background:#fff;color:var(--rd);border:1px solid var(--rd)}.btn.sm{width:auto;display:inline-block;padding:8px 14px;min-height:0;margin:0}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--sg);color:var(--g)}.chip.a{background:#FBF1DE;color:#9A6A12}.chip.r{background:#FBE7E6;color:var(--rd)}.chip.n{background:#E6EDF1;color:var(--navy)}
+.hero{background:var(--navy);color:#fff;border-radius:18px;padding:18px;margin:10px 0}.hero .muted{color:#a9bcc6}
+.bar{height:8px;border-radius:9px;background:var(--b);overflow:hidden}.hero .bar{background:#ffffff26}.bar i{display:block;height:100%;background:var(--g);border-radius:9px;transition:width .6s}.hero .bar i{background:#4cc58f}
+.mg{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--b)}.mg>div{padding:14px 4px;border-bottom:1px solid var(--b)}.mg>div:nth-child(odd){padding-right:12px;border-right:1px solid var(--b)}.mg>div:nth-child(even){padding-left:16px}
+.mg b{display:block;font-size:19px;margin-top:3px}
+.qa{display:flex;gap:10px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.qa button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid var(--b);border-radius:14px;padding:12px 10px;min-width:78px;font-size:12px;font-weight:500;color:var(--g);cursor:pointer}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--b);cursor:pointer;color:inherit;text-decoration:none}.row .m{flex:1;min-width:0}.row .m b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .r{text-align:right;font-weight:600;font-size:14px}
+.dot{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--sg);color:var(--g)}.dot.purchase{background:#E6EDF1;color:var(--navy)}.dot.expense{background:#FBF1DE;color:#9A6A12}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:12px 0;scrollbar-width:none}.tabs button{flex:none;border:1px solid var(--b);background:#fff;border-radius:99px;padding:8px 15px;font-size:13px;cursor:pointer}.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+label{display:block;font-size:13px;color:var(--t2);margin-top:12px}input,select,textarea{display:block;width:100%;margin-top5:0;margin-top:5px;padding:12px;border:1px solid var(--b);border-radius:12px;background:#fff;font-size:16px;min-height:46px}input:focus,select:focus,textarea:focus{outline:2px solid var(--g);border-color:var(--g)}.err{border-color:var(--rd)!important}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ln{display:grid;grid-template-columns:2fr 1fr 1.2fr;gap:6px;margin-top:8px}.ln input,.ln select{margin:0;padding:10px 6px}
+.ov{position:fixed;inset:0;background:#0a1a2288;z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fd .2s}@keyframes fd{from{opacity:0}}
+.sh{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom));animation:up .28s}@keyframes up{from{transform:translateY(60px)}}.sh.full{min-height:70vh}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--b);margin:0 auto 14px}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:99;max-width:90%;animation:in .25s}.toast.bad{background:var(--rd)}
+.fab{position:fixed;right:max(16px,calc(50% - 244px));bottom:calc(84px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;border:0;background:var(--g);color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px #16865b55;z-index:19;cursor:pointer}
+.off{position:fixed;top:0;left:0;right:0;background:var(--am);color:#fff;text-align:center;font-size:12px;padding:4px;z-index:60;display:none}
+.sk{height:64px;border-radius:14px;margin:12px 0;background:linear-gradient(90deg,#eceff2,#f7f9fa,#eceff2);background-size:200%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200%}}
+.tot{background:var(--sg);border-radius:12px;padding:12px;margin-top:14px;font-weight:600;display:flex;justify-content:space-between}
+.empty{text-align:center;padding:30px 10px}.empty h2{margin:10px 0 6px}
+.note{font-size:12px;color:var(--t2);background:#fff;border:1px solid var(--b);border-radius:12px;padding:10px;margin-top:12px;line-height:1.5}
+.kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--b);font-size:14px}
+.path{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--b);border-radius:14px;padding:14px;margin-top:10px;cursor:pointer}.path.on{border-color:var(--g);background:var(--sg)}
+@media print{body>*:not(.ov){display:none!important}.ov{position:static;background:none}.sh{max-height:none;box-shadow:none;animation:none}.noprint{display:none!important}}
+</style></head><body><main id=app><div class=sk></div><div class=sk></div><div class=sk></div></main>
+<script>/* ===== SHARED CORE: storage, domain rules, UI helpers (same on every page) ===== */
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const h=s=>s==null?'':String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const N=v=>new Intl.NumberFormat('en',{style:'currency',currency:localStorage.t_cur||'NGN',maximumFractionDigits:0}).format(v||0);
+const iso=(n=0)=>{const d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};
+const fd=s=>new Date(s+'T00:00').toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'});
+const IC={home:'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',box:'<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/>',act:'<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',chart:'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',in:'<path d="M17 7 7 17"/><path d="M17 17H7V7"/>',out:'<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',card:'<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/>'};
+const ico=n=>`<svg class=i viewBox="0 0 24 24">${IC[n]}</svg>`;
+/* ---------- Storage layer (Repository over IndexedDB; swap for an API later) ---------- */
+const S=['meta','products','txns','payments','moves','passports'];let _d;
+const dbo=()=>_d||(_d=new Promise((r,j)=>{const q=indexedDB.open('tallyo',2);q.onupgradeneeded=()=>S.forEach(s=>{if(!q.result.objectStoreNames.contains(s))q.result.createObjectStore(s,{keyPath:s=='meta'?'k':'id'})});q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)}));
+const tx=async(s,m,f)=>{const d=await dbo();return new Promise((r,j)=>{const t=d.transaction(s,m);const o=f(t);t.oncomplete=()=>r(o&&o.result);t.onerror=()=>j(t.error)})};
+const Repo={all:s=>tx(s,'readonly',t=>t.objectStore(s).getAll()),get:(s,k)=>tx(s,'readonly',t=>t.objectStore(s).get(k)),put:(s,v)=>tx(s,'readwrite',t=>t.objectStore(s).put(v)),
+ clear:()=>tx(S,'readwrite',t=>{S.forEach(s=>t.objectStore(s).clear())}),meta:async k=>(await Repo.get('meta',k))?.v,setMeta:(k,v)=>Repo.put('meta',{k,v}),delMeta:k=>tx('meta','readwrite',t=>t.objectStore('meta').delete(k))};
+/* ---------- Domain logic (identical on every page) ---------- */
+const EXC=['Rent','Transport','Utilities','Salaries','Marketing','Maintenance','Packaging','Communication','Other'],MET=['Cash','Bank transfer','POS','Other'];
+async function load(){const[PA,TA,YA,V]=await Promise.all(S.slice(1).map(Repo.all));
+ TA.forEach(t=>{t.paid=YA.filter(y=>y.tid==t.id).reduce((a,y)=>a+y.amt,0);t.due=Math.max(0,t.total-t.paid);t.status=t.total&&t.paid>=t.total?'Paid':t.paid>0?'Partial':'Unpaid'});
+ const T=TA.filter(t=>!t.void).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created),ok=new Set(T.map(t=>t.id));
+ return{P:PA.filter(p=>!p.archived),PA,T,TA,Y:YA.filter(y=>ok.has(y.tid)),YA,V}}
+async function postTxn(t,pay=0){
+ const P=Object.fromEntries((await Repo.all('products')).map(p=>[p.id,p]));
+ t.id=uid('T');t.ref=t.type.slice(0,3).toUpperCase()+'-'+Date.now().toString().slice(-6);t.created=Date.now();
+ let sub=0,cogs=0;const mv=[];
+ if(t.type=='expense')sub=t.amount;else for(const i of t.items){const p=P[i.pid];sub+=i.qty*i.price;i.name=p.name;
+  if(t.type=='sale'){if(i.qty>p.qty)throw Error('Only '+p.qty+' '+p.name+' in stock');i.cost=p.avg;cogs+=i.qty*p.avg;p.qty-=i.qty}
+  else{const v=p.qty*p.avg+i.qty*i.price;p.qty+=i.qty;p.avg=v/p.qty}
+  mv.push({id:uid('M'),pid:p.id,date:t.date,type:t.type,qty:t.type=='sale'?-i.qty:i.qty,cost:i.cost??p.avg,reason:(t.type=='sale'?'Sale ':'Purchase ')+t.ref,tid:t.id})}
+ t.net=sub-(t.disc||0);t.total=Math.max(0,t.net+(t.tax||0));t.cogs=cogs;
+ if(pay>t.total)throw Error('Payment exceeds the total');
+ for(const p of Object.values(P))await Repo.put('products',p);
+ await Repo.put('txns',t);for(const m of mv)await Repo.put('moves',m);
+ if(pay>0)await Repo.put('payments',{id:uid('Y'),tid:t.id,amt:pay,dir:t.type=='sale'?'in':'out',method:t.method||'Cash',date:t.date,ref:''});return t}
+async function addPay(tid,amt,method,date,ref){const D=await load(),t=D.T.find(x=>x.id==tid);if(!t)throw Error('Transaction not found');
+ if(!(amt>0))throw Error('Enter an amount');if(amt>t.due+.001)throw Error('Amount exceeds balance of '+N(t.due));
+ await Repo.put('payments',{id:uid('Y'),tid,amt,dir:t.type=='sale'?'in':'out',method,date,ref})}
+async function voidTxn(id){const D=await load(),t=D.T.find(x=>x.id==id),P=Object.fromEntries(D.PA.map(p=>[p.id,p]));
+ if(t.type=='purchase')for(const i of t.items)if(P[i.pid].qty<i.qty)throw Error('Cannot void: '+i.name+' from this purchase has already been sold');
+ for(const i of t.items||[]){const p=P[i.pid];p.qty+=t.type=='sale'?i.qty:-i.qty;await Repo.put('products',p);
+  await Repo.put('moves',{id:uid('M'),pid:p.id,date:iso(),type:'reversal',qty:t.type=='sale'?i.qty:-i.qty,cost:p.avg,reason:'Reversal of '+t.ref,tid:t.id})}
+ t.void=true;t.voidedOn=iso();await Repo.put('txns',t)}
+function M(D,from='0'){const T=D.T.filter(t=>t.date>=from),Y=D.Y.filter(y=>y.date>=from),f=ty=>T.filter(t=>t.type==ty),s=f('sale'),e=f('expense'),pu=f('purchase');
+ const sum=(a,g)=>a.reduce((x,t)=>x+g(t),0),rev=sum(s,t=>t.net),cogs=sum(s,t=>t.cogs),opex=sum(e,t=>t.total);
+ return{rev,cogs,gp:rev-cogs,gm:rev?(rev-cogs)/rev*100:0,opex,op:rev-cogs-opex,cin:sum(Y.filter(y=>y.dir=='in'),y=>y.amt),cout:sum(Y.filter(y=>y.dir=='out'),y=>y.amt),
+ recv:sum(D.T.filter(t=>t.type=='sale'),t=>t.due),pay:sum(D.T.filter(t=>t.type!='sale'),t=>t.due),inv:sum(D.P,p=>p.qty*p.avg),n:T.length,s,e,pu}}
+function C(D){const k={};const add=(c,x)=>{const o=k[c]=k[c]||{d:0,r:0,i:0};o[x]++};
+ D.T.forEach(t=>{const ok=t.type=='sale'?t.party:t.type=='purchase'?t.party:t.party&&t.cat;add(t.type,t.doc?'d':ok?'r':'i');
+  add('payments',D.Y.some(y=>y.tid==t.id&&y.ref)?'d':t.paid>0?'r':'i');if(t.due>0)add('obligations',t.party?'r':'i')});
+ D.P.forEach(p=>add('inventory',p.price&&p.avg&&p.reorder?'r':'i'));
+ let tot=0,cnt=0,doc=0,rec=0,inc=0;for(const o of Object.values(k)){o.n=o.d+o.r+o.i;o.pct=Math.round((o.d*100+o.r*70+o.i*25)/o.n);tot+=o.d*100+o.r*70+o.i*25;cnt+=o.n;doc+=o.d;rec+=o.r;inc+=o.i}
+ return{k,all:cnt?Math.round(tot/cnt):0,doc,rec,inc}}
+/* ---------- UI helpers ---------- */
+function toast(m,bad){const t=document.createElement('div');t.className='toast'+(bad?' bad':'');t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2800)}
+function sheet(html,full){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="sh${full?' full':''}"><div class=grab></div>${html}</div>`;o.onclick=e=>{if(e.target==o)o.remove()};document.body.append(o);return o}
+function ask(msg,fn,label='Confirm'){const o=sheet(`<h2>${msg}</h2><button class=btn id=y>${label}</button><button class="btn ghost" id=n>Cancel</button>`);$('#n',o).onclick=()=>o.remove();$('#y',o).onclick=async()=>{o.remove();await fn()}}
+const chip=s=>`<span class="chip ${s=='Paid'?'':s=='Partial'?'a':'r'}">${s}</span>`;
+function row(t){const d=t.type=='expense'?t.name:(t.party||(t.type=='sale'?'Sale':'Purchase'))+' · '+t.items.map(i=>i.name).join(', ');
+ return `<div class=row data-t="${t.id}"><div class="dot ${t.type}">${ico(t.type=='sale'?'in':t.type=='purchase'?'box':'out')}</div><div class=m><b>${h(d)}</b><span class=muted>${t.type[0].toUpperCase()+t.type.slice(1)} · ${fd(t.date)}</span></div><div class=r>${N(t.total)}<br>${chip(t.status)}</div></div>`}
+async function txnDetail(id){const D=await load(),t=D.TA.find(x=>x.id==id);if(!t)return;const ys=D.YA.filter(y=>y.tid==id);
+ const o=sheet(`<div class=hd><h2>${t.ref}</h2>${t.void?'<span class="chip r">Voided</span>':chip(t.status)}</div><div class=muted>${t.type} · ${fd(t.date)}${t.party?' · '+h(t.party):''}</div>
+ ${t.type=='expense'?`<div class=kv><span>${h(t.name)}</span><span>${h(t.cat)}</span></div>`:t.items.map(i=>`<div class=kv><span>${h(i.name)} × ${i.qty}</span><span>${N(i.qty*i.price)}</span></div>`).join('')}
+ <div class=kv><span>Total</span><b>${N(t.total)}</b></div><div class=kv><span>Paid</span><span>${N(t.paid)}</span></div><div class=kv><span>Balance due</span><span>${N(t.due)}</span></div>
+ ${t.type=='sale'?`<div class=kv><span>Cost of goods sold</span><span>${N(t.cogs)}</span></div>`:''}
+ <div class=kv><span>Supporting document</span><span>${h(t.doc)||'None attached'}</span></div>${t.note?`<div class=kv><span>Notes</span><span>${h(t.note)}</span></div>`:''}
+ <h3>Payments</h3>${ys.map(y=>`<div class=kv><span>${fd(y.date)} · ${y.method}${y.ref?' · '+h(y.ref):''}</span><span>${y.dir=='in'?'+':'−'}${N(y.amt)}</span></div>`).join('')||'<div class=muted>No payments recorded.</div>'}
+ ${!t.void&&t.due>0?'<button class=btn id=pp>Record payment</button>':''}${!t.void?'<button class="btn dan" id=vd>Void &amp; reverse</button>':''}
+ <div class=note>Corrections are made by reversal, so history is never silently deleted. To change a transaction, void it and record it again.</div>`);
+ const pp=$('#pp',o);if(pp)pp.onclick=()=>{o.remove();payForm(id)};
+ const vd=$('#vd',o);if(vd)vd.onclick=()=>ask('Void '+t.ref+'? Stock will be reversed.',async()=>{try{await voidTxn(id);o.remove();toast('Transaction voided');R()}catch(e){toast(e.message,1)}},'Void')}
+async function payForm(pre){const D=await load(),open=D.T.filter(t=>t.due>0);if(!open.length)return toast('No outstanding balances');
+ const o=sheet(`<h2>Record payment</h2><div id=f><label>Related transaction<select id=tt>${open.map(t=>`<option value=${t.id} ${t.id==pre?'selected':''}>${t.ref} · ${h(t.party||t.name||t.type)} · due ${N(t.due)}</option>`).join('')}</select></label>
+ <div class=two><label>Amount<input id=am type=number inputmode=decimal></label><label>Date<input id=dt type=date value=${iso()}></label></div>
+ <label>Method<select id=mt>${MET.map(m=>`<option>${m}`).join('')}</select></label><label>Reference (optional)<input id=rf></label><button class=btn id=sv>Save payment</button></div>`);
+ const fill=()=>{$('#am',o).value=open.find(t=>t.id==$('#tt',o).value).due};fill();$('#tt',o).onchange=fill;
+ $('#sv',o).onclick=async()=>{try{await addPay($('#tt',o).value,+$('#am',o).value,$('#mt',o).value,$('#dt',o).value,$('#rf',o).value);o.remove();toast('Payment saved');R()}catch(e){toast(e.message,1)}}}
+async function txnForm(type){const D=await load(),P=D.P,ex=type=='expense';if(!ex&&!P.length){toast('Add a product first',1);return prodForm()}
+ const po=P.map(p=>`<option value=${p.id}>${h(p.name)} (${p.qty})</option>`).join('');
+ const o=sheet(`<h2>Record ${type}</h2><div id=f><label>Date<input id=d type=date value=${iso()}></label>
+ <label>${type=='sale'?'Customer (optional)':ex?'Vendor (optional)':'Supplier (optional)'}<input id=pt></label>
+ ${ex?`<label>Expense name<input id=nm></label><div class=two><label>Category<select id=ct>${EXC.map(c=>`<option>${c}`).join('')}</select></label><label>Amount<input id=am type=number inputmode=decimal></label></div>`
+ :`<div id=ls></div><button class="btn ghost" id=al>+ Add product line</button><div class=two><label>Discount<input id=ds type=number value=0></label><label>Tax (optional)<input id=tx type=number value=0></label></div>`}
+ <div class=tot><span>Total</span><span id=tt>${N(0)}</span></div><div class=two><label>Amount paid<input id=pd type=number value=0></label><label>Method<select id=mt>${MET.map(m=>`<option>${m}`).join('')}</select></label></div>
+ <label>Supporting document ref (optional)<input id=dc placeholder="Receipt or invoice no."></label><label>Notes<input id=nt></label><button class=btn id=sv>Save ${type}</button></div>`,true);
+ const calc=()=>{let s=ex?+$('#am',o).value||0:$$('.ln',o).reduce((a,l)=>a+(+l.children[1].value||0)*(+l.children[2].value||0),0);if(!ex)s=s-(+$('#ds',o).value||0)+(+$('#tx',o).value||0);$('#tt',o).textContent=N(s);return s};
+ const line=()=>{const l=document.createElement('div');l.className='ln';l.innerHTML=`<select>${po}</select><input type=number placeholder=Qty inputmode=decimal><input type=number placeholder=Price inputmode=decimal>`;
+  const pr=()=>{const p=P.find(x=>x.id==l.children[0].value);l.children[2].value=type=='sale'?p.price:Math.round(p.avg)||''};l.children[0].onchange=()=>{pr();calc()};pr();$('#ls',o).append(l)};
+ if(!ex){line();$('#al',o).onclick=line}o.addEventListener('input',calc);
+ $('#sv',o).onclick=async()=>{try{const t={type,date:$('#d',o).value,party:$('#pt',o).value.trim(),method:$('#mt',o).value,doc:$('#dc',o).value.trim(),note:$('#nt',o).value.trim()};
+  if(ex){t.name=$('#nm',o).value.trim();t.cat=$('#ct',o).value;t.amount=+$('#am',o).value;if(!t.name||!(t.amount>0))throw Error('Enter a name and an amount')}
+  else{t.items=$$('.ln',o).map(l=>({pid:l.children[0].value,qty:+l.children[1].value,price:+l.children[2].value}));if(t.items.some(i=>!(i.qty>0)||!(i.price>=0)))throw Error('Enter quantity and price on every line');t.disc=+$('#ds',o).value||0;t.tax=+$('#tx',o).value||0}
+  await postTxn(t,+$('#pd',o).value||0);o.remove();toast(type[0].toUpperCase()+type.slice(1)+' saved');R()}catch(e){toast(e.message,1)}}}
+function prodForm(p){const n=!p;const o=sheet(`<h2>${n?'Add product':'Edit product'}</h2><div id=f><label>Product name *<input id=nm value="${h(p?.name)}"></label>
+ <div class=two><label>SKU<input id=sk value="${h(p?.sku)}"></label><label>Category *<input id=ct value="${h(p?.cat)}" list=cl></label></div><datalist id=cl><option>Grains<option>Drinks<option>Household</datalist>
+ <label>Description<input id=ds value="${h(p?.desc)}"></label><div class=two><label>Unit<input id=un value="${h(p?.unit)||'piece'}"></label><label>Reorder level<input id=ro type=number value="${p?.reorder??5}"></label></div>
+ ${n?`<div class=two><label>Opening quantity<input id=oq type=number value=0></label><label>Opening unit cost<input id=oc type=number value=0></label></div>`:''}
+ <label>Selling price<input id=pr type=number value="${p?.price||''}"></label>${n?'<div class=note>Opening stock is recorded as a separate opening balance, distinct from transactions after you joined TallyO.</div>':''}<button class=btn id=sv>Save product</button></div>`,true);
+ $('#sv',o).onclick=async()=>{const nm=$('#nm',o).value.trim(),ct=$('#ct',o).value.trim();if(!nm||!ct)return toast('Name and category are required',1);
+  const q=n?{id:uid('P'),qty:+$('#oq',o).value||0,avg:+$('#oc',o).value||0,archived:false,created:Date.now()}:p;
+  Object.assign(q,{name:nm,sku:$('#sk',o).value,cat:ct,desc:$('#ds',o).value,unit:$('#un',o).value,reorder:+$('#ro',o).value||0,price:+$('#pr',o).value||0});await Repo.put('products',q);
+  if(n&&q.qty>0)await Repo.put('moves',{id:uid('M'),pid:q.id,date:iso(),type:'opening',qty:q.qty,cost:q.avg,reason:'Opening stock'});o.remove();toast('Product saved');R()}}
+function qa(a){a=='product'?prodForm():a=='payment'?payForm():txnForm(a)}
+function addMenu(){const o=sheet(`<h2>Quick record</h2>${[['sale','in','Record sale'],['purchase','box','Record purchase'],['expense','out','Record expense'],['payment','card','Record payment'],['product','plus','Add product']].map(([a,i,l])=>`<div class=row data-qa=${a}><div class=dot>${ico(i)}</div><div class=m><b>${l}</b></div></div>`).join('')}`);o.onclick=e=>{const r=e.target.closest('[data-qa]');if(r){o.remove();qa(r.dataset.qa)}else if(e.target==o)o.remove()}}
+/* ---------- Demo data ---------- */
+async function seedDemo(){await Repo.clear();localStorage.t_cur='NGN';
+ await Repo.setMeta('ws',{done:true,demo:true,name:'Amara Okafor',email:'demo@tallyo.app',phone:'',biz:{name:'Amara Provisions & Stores',type:'Sole proprietorship',industry:'Retail',desc:'Neighbourhood provisions store'},loc:{country:'Nigeria',state:'Lagos',city:'Ikeja'},cur:'NGN',fy:'January'});
+ const B=[['Rice 50kg bag','Grains','bag',52000,60000,5],['Vegetable oil 5L','Cooking','jerrycan',9500,11500,8],['Indomie carton','Noodles','carton',6200,7200,10],['Sugar 50kg bag','Grains','bag',48000,55000,4],['Bottled water pack','Drinks','pack',1800,2400,12],['Detergent 1kg','Household','pack',1500,2000,10]],ps=[];
+ for(const[n,c,u,cost,pr,r]of B){const p={id:uid('P'),name:n,cat:c,unit:u,qty:0,avg:0,price:pr,reorder:r,sku:'',desc:'',archived:false};await Repo.put('products',p);ps.push([p,cost])}
+ for(const[i,[p,c]]of ps.entries())await postTxn({type:'purchase',date:iso(29-i),party:'Dangote Distributors',items:[{pid:p.id,qty:12+i*2,price:c}],disc:0,tax:0,doc:i%2?'INV-'+(100+i):'',method:'Bank transfer'},i<4?(12+i*2)*c:(12+i*2)*c/2);
+ for(let k=0;k<26;k++){const[p]=ps[k%6];try{await postTxn({type:'sale',date:iso(27-k),party:k%2?'':'Customer '+(k%5+1),items:[{pid:p.id,qty:1+k%3,price:p.price}],disc:0,tax:0,doc:k%4==0?'RCPT-'+k:'',method:k%3?'Cash':'POS'},k%7==0?0:k%5==0?p.price:(1+k%3)*p.price)}catch(e){}}
+ for(const[i,[n,c,a]]of [['Shop rent','Rent',150000],['Transport','Transport',18000],['Electricity','Utilities',22000],['Attendant salary','Salaries',60000],['Packaging bags','Packaging',9000],['Phone data','Communication',5000]].entries())
+  await postTxn({type:'expense',date:iso(25-i*4),party:i%2?'':'Local vendor',name:n,cat:c,amount:a,disc:0,tax:0,doc:i<3?'REC-'+i:'',method:'Cash'},a)}
+/* ---------- Boot ---------- */
+let ws,R=()=>{};
+function boot(active,render,o={}){window.addEventListener('DOMContentLoaded',async()=>{
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ const ob=document.createElement('div');ob.className='off';ob.textContent='You are offline. Changes are saved on this device.';document.body.prepend(ob);
+ const on=()=>ob.style.display=navigator.onLine?'none':'block';addEventListener('online',on);addEventListener('offline',on);on();
+ try{ws=await Repo.meta('ws');
+  if(o.ob){if(ws)return location.replace('home.html')}else if(!ws)return location.replace('onboarding.html');
+  localStorage.t_cur=ws?.cur||localStorage.t_cur||'NGN';
+  if(active){document.body.insertAdjacentHTML('beforeend',`<nav><div>${[['home','home','Home'],['stock','box','Stock'],['activity','act','Activity'],['insights','chart','Insights'],['profile','user','Profile']].map(([f,i,l])=>`<a href=${f}.html class="${f==active?'on':''}">${ico(i)}${l}</a>`).join('')}</div></nav>`);
+   document.addEventListener('click',e=>{const r=e.target.closest('[data-t]');if(r)txnDetail(r.dataset.t);const q=e.target.closest('[data-q]');if(q)qa(q.dataset.q)});
+   let y0=null;addEventListener('touchstart',e=>{y0=scrollY<=0?e.touches[0].clientY:null},{passive:true});addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>110){toast('Refreshed');R()}y0=null})}
+  R=render;await render();
+ }catch(e){document.body.innerHTML='<p style=padding:24px>Storage is unavailable in this browser mode ('+h(e.message)+').</p>'}
+ const sp=$('#splash');if(sp)setTimeout(()=>sp.classList.add('x'),o.splash?700:0)})}
+
+/* ===== PAGE: Profile ===== */
+
+const F=[['name','Full name'],['email','Email'],['phone','Phone'],['bn','Business name'],['bt','Business type',['Sole proprietorship','Partnership','Limited liability company','Other / informal business']],['ind','Industry',['Retail','Wholesale and distribution','Food and hospitality','Agriculture','Manufacturing','Professional services','Transportation and logistics','Construction','Beauty and personal care','Other']],['country','Country'],['state','State'],['city','City'],['cur','Currency',['NGN','USD','GBP','EUR','GHS','KES','ZAR']],['fy','Financial year start',['January','April','July','October']]];
+const gv=k=>({name:ws.name,email:ws.email,phone:ws.phone,bn:ws.biz.name,bt:ws.biz.type,ind:ws.biz.industry,country:ws.loc.country,state:ws.loc.state,city:ws.loc.city,cur:ws.cur,fy:ws.fy})[k]||'';
+boot('profile',async()=>{$('#app').innerHTML=`<h1>Profile</h1>${ws.demo?'<span class="chip a">Demo mode</span>':''}<div class=note>This is a local workspace identity, not a cloud account. Your data lives in this browser on this device. TallyO does not sync to the cloud, so back up regularly.</div>
+ <div id=f>${F.map(([k,l,s])=>`<label>${l}${s?`<select id=${k}>${s.map(v=>`<option ${v==gv(k)?'selected':''}>${v}`).join('')}</select>`:`<input id=${k} value="${h(gv(k))}">`}</label>`).join('')}<button class=btn id=sv>Save changes</button></div>
+ <h3>Data management</h3><button class="btn ghost" id=ex>Export backup (JSON)</button><label class="btn ghost" style=cursor:pointer>Import backup<input type=file id=im accept=.json hidden></label>
+ <h3>Demo controls</h3><button class="btn ghost" id=dm>Load demo business</button><button class="btn dan" id=rs>Erase all data on this device</button>
+ <h3>About</h3><p class=muted>TallyO turns everyday business activity into organised financial evidence. Works offline and can be installed from your browser menu (Add to Home Screen).</p>`;
+ $('#sv').onclick=async()=>{const v=k=>$('#'+k).value.trim();if(!v('name')||!/\S+@\S+\.\S+/.test(v('email'))||!v('bn'))return toast('Name, valid email and business name are required',1);
+  Object.assign(ws,{name:v('name'),email:v('email'),phone:v('phone'),cur:v('cur'),fy:v('fy'),biz:{...ws.biz,name:v('bn'),type:v('bt'),industry:v('ind')},loc:{country:v('country'),state:v('state'),city:v('city')}});await Repo.setMeta('ws',ws);localStorage.t_cur=ws.cur;toast('Saved');};
+ $('#ex').onclick=async()=>{const o={v:1,at:new Date().toISOString()};for(const s of S)o[s]=await Repo.all(s);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='tallyo-backup-'+iso()+'.json';a.click();toast('Backup downloaded')};
+ $('#im').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());ask('Replace current data with this backup?',async()=>{await Repo.clear();for(const s of S)for(const r of o[s]||[])await Repo.put(s,r);toast('Backup restored');setTimeout(()=>location='home.html',700)},'Restore')}catch{toast('That file is not a valid backup',1)}};
+ $('#dm').onclick=()=>ask('Replace your data with the demo business?',async()=>{await seedDemo();location='home.html'},'Load demo');
+ $('#rs').onclick=()=>ask('Erase everything on this device? This cannot be undone.',async()=>{await Repo.clear();location='onboarding.html'},'Erase')});
+</script></body></html>

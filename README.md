@@ -1,27 +1,19 @@
 # TallyO
+From daily transactions to financial evidence. A static, offline-capable PWA: HTML, CSS and vanilla JS only.
 
-Simple stock management for small businesses.
+## Run
+Serve this folder over HTTP (service workers do not work from file://):
+`python3 -m http.server 8080`, then open http://localhost:8080/home.html and use "Install" / "Add to Home Screen".
 
-TallyO is a mobile-first inventory and sales tracking app designed to help small business owners keep track of what they have, what they buy, what they sell, and what is running low — without complicated accounting language.
+## Deploy
+Upload the folder to GitHub Pages, Netlify or Vercel. No build step.
 
-✨ Features
+## Architecture
+- Six self-contained pages. Each inlines the same shared design system and core (storage repository, domain rules, UI helpers).
+- Storage: IndexedDB `tallyo` v2 (meta, products, txns, payments, moves, passports) behind a `Repo` object, so it can later be swapped for an API.
+- Data flow: forms call `postTxn`/`addPay`/`voidTxn` -> stores -> `load()` derives paid/due/status -> `M()` metrics and `C()` completeness -> pages render.
+- Costing: weighted average; each sale keeps its own unit cost. Overselling is blocked. Corrections are reversals.
+- Data is local to this browser. No cloud sync, no passwords, no accounts.
 
-- 📦 Add and manage products
-- 🧾 Record purchases and sales
-- ➕ Quickly add products to your quantity
-- ➖ Quickly remove products from your quantity
-- 💰 Track buying and selling prices
-- ⚠️ Get reminders when products are running low
-- 🔎 Search and filter products
-- 🖼️ Add product images
-- 📊 View simple business summaries
-- 🧾 View sales and purchase history
-- 🌙 Light and dark mode
-- 📱 Mobile-first responsive design
-- 💾 Automatic local data storage
-- 📤 Export a complete backup
-- 📥 Import backups and restore your data
-- 🎨 Business-specific product units
-- 🚀 Demo mode for trying TallyO
-- 📲 Installable as a Progressive Web App (PWA)
-- 📴 Works offline after it has been loaded
+## Known limitations
+Amounts are stored as JavaScript numbers, not integer kobo. Transactions are corrected by void-and-re-enter, not in-place edit. Supporting documents are text references, not uploaded files. Store names differ from the spec's schema. No notification or theme preferences. The demo replaces the workspace rather than living beside it. PNG icons are not included.
