@@ -52,15 +52,14 @@ In **Google Colab** (`1INptu1qgav7xjTqesNDOMtg2KQEtKu4N`), we:
 
 ## 4. Project Structure & Key Files
 
-A typical repository layout for TallyO looks like this:
+The repository layout for TallyO looks like this:
 
 ```text
 tallyo/
 ├── index.html          # Main application entry point
 ├── manifest.json       # Web App Manifest for installability & PWA metadata
 ├── sw.js               # Service Worker for offline/cache support & asset updates
-├── src/                # Application UI, state, ledger/credit logic, exports & charts
-├── notebooks/          # Google Colab / Python scripts for data inspection & analysis
+├── icons/          # App icons and logo
 └── docs/               # Project proposal, impact assessment & presentation materials
 ```
 
