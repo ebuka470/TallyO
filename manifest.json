@@ -1,1 +1,36 @@
-{"name":"TallyO","short_name":"TallyO","description":"Prepare. Prevent. Prove.","start_url":"home.html","scope":".","display":"standalone","background_color":"#102C3B","theme_color":"#102C3B","icons":[{"src":"assets/icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+"name": "TallyO — Financial Evidence Wallet",
+"short_name": "TallyO",
+"description": "Mobile-first financial evidence wallet for MSMEs to log daily transactions, compress and verify proof, track 30-day cash flow, and export evidence cards and statements.",
+"start_url": "/",
+"scope": "/",
+"display": "standalone",
+"orientation": "portrait-primary",
+"background_color": "#13221d",
+"theme_color": "#0f5132",
+"categories": [
+"finance",
+"business",
+"productivity"
+],
+"icons": [
+{
+"src": "/icons/icon-192.png",
+"sizes": "192x192",
+"type": "image/png",
+"purpose": "any"
+},
+{
+"src": "/icons/icon-512.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any"
+},
+{
+"src": "/icons/icon-512-maskable.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "maskable"
+}
+]
+}
