@@ -1,0 +1,4372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F766E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="TallyO" />
+   <meta
+      name="description"
+      content="TallyO — Financial Evidence Wallet for MSMEs to capture daily cash, transfer, POS, and credit records, attach proof, track 30-day cash projections, and export evidence."
+    />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <title>TallyO — Financial Evidence Wallet (v2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-primary: #F2F5F8;
+      --bg-card: #FFFFFF;
+      --bg-subcard: #F6F8FA;
+      --bg-input: #F8FAFC;
+      --bg-overlay: rgba(15, 23, 42, 0.52);
+      --bg-lightbox: rgba(2, 6, 23, 0.82);
+
+      --border-color: #E6ECF2;
+      --border-strong: #CBD5E1;
+
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --text-inverse: #FFFFFF;
+
+      --hero-grad: linear-gradient(135deg, #00A86B 0%, #047857 100%);
+      --hero-subtext: rgba(255, 255, 255, 0.84);
+      --hero-pill-bg: rgba(255, 255, 255, 0.16);
+      --hero-pill-border: rgba(255, 255, 255, 0.28);
+
+      --accent-green: #00A86B;
+      --accent-green-hover: #059669;
+      --accent-green-bright: #10B981;
+      --green-soft: #E8F8F1;
+      --green-border: #B7EBD4;
+
+      --accent-blue: #0284C7;
+      --blue-soft: #E8F4FD;
+      --blue-border: #BAE0FD;
+
+      --accent-amber: #D97706;
+      --accent-amber-hover: #B45309;
+      --accent-amber-bright: #F59E0B;
+      --amber-soft: #FEF3E6;
+      --amber-border: #FCD8A8;
+
+      --bar-track: #E2E8F0;
+      --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.04);
+      --shadow-hero: 0 12px 28px rgba(0, 168, 107, 0.22);
+      --shadow-shell: 0 24px 64px rgba(15, 23, 42, 0.14);
+      --shadow-fab: 0 10px 24px rgba(0, 168, 107, 0.28);
+      --shadow-popover: 0 14px 32px rgba(15, 23, 42, 0.14);
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --radius-shell: 36px;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 9999px;
+    }
+
+    html.dark {
+      --bg-primary: #090E17;
+      --bg-card: #121A29;
+      --bg-subcard: #192336;
+      --bg-input: #192336;
+      --bg-overlay: rgba(2, 6, 23, 0.72);
+      --bg-lightbox: rgba(2, 6, 23, 0.88);
+
+      --border-color: #1F2A3E;
+      --border-strong: #334155;
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #E2E8F0;
+      --text-muted: #94A3B8;
+      --text-inverse: #FFFFFF;
+
+      --hero-grad: linear-gradient(135deg, #059669 0%, #065F46 100%);
+      --hero-subtext: rgba(255, 255, 255, 0.84);
+      --hero-pill-bg: rgba(255, 255, 255, 0.14);
+      --hero-pill-border: rgba(255, 255, 255, 0.24);
+
+      --accent-green: #10B981;
+      --accent-green-hover: #059669;
+      --accent-green-bright: #34D399;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(16, 185, 129, 0.30);
+
+      --accent-blue: #38BDF8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --blue-border: rgba(56, 189, 248, 0.28);
+
+      --accent-amber: #F59E0B;
+      --accent-amber-hover: #D97706;
+      --accent-amber-bright: #FBBF24;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --amber-border: rgba(245, 158, 11, 0.32);
+
+      --bar-track: #1F2A3E;
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-hero: 0 12px 28px rgba(0, 0, 0, 0.42);
+      --shadow-shell: 0 24px 64px rgba(0, 0, 0, 0.6);
+      --shadow-fab: 0 10px 24px rgba(16, 185, 129, 0.25);
+      --shadow-popover: 0 16px 36px rgba(0, 0, 0, 0.52);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    * {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    input,
+    textarea,
+    select,
+    [contenteditable="true"],
+    .ref-code,
+    .selectable {
+      -webkit-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
+
+    html, body {
+      overscroll-behavior: none;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    .main-content::-webkit-scrollbar,
+    .onboarding-screen::-webkit-scrollbar,
+    .modal-sheet::-webkit-scrollbar,
+    .overlay-container::-webkit-scrollbar,
+    .filter-strip::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    .main-content,
+    .onboarding-screen,
+    .modal-sheet,
+    .overlay-container,
+    .filter-strip {
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    h1, h2, .brand-title, .hero-balance, .score-value, .metric-value, .stat-tile-value {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .native-press {
+      transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 150ms ease,
+                  border-color 150ms ease,
+                  opacity 150ms ease;
+    }
+
+    .native-press:active {
+      transform: scale(0.975);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in {
+      animation: fadeSlideUp 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background-color: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 16px;
+        align-items: center;
+      }
+
+      .app-shell {
+        min-height: 820px;
+        height: 880px;
+        max-height: calc(100vh - 32px);
+        border-radius: var(--radius-shell);
+        border: 1px solid var(--border-color);
+        box-shadow: var(--shadow-shell);
+      }
+    }
+
+    .onboarding-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background-color: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(14px + var(--safe-top)) 18px calc(22px + var(--safe-bottom));
+      overflow-y: auto;
+    }
+
+    .onboarding-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--hero-grad);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(0, 168, 107, 0.22);
+    }
+
+    .brand-mark--sm {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      box-shadow: none;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .idb-status-badge {
+      display: none;
+    }
+
+    .theme-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-subcard);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--green-soft);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-green);
+    }
+
+    .streak-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-green-bright);
+    }
+
+    .onboarding-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 10px;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      gap: 8px;
+    }
+
+    .step-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-dot {
+      width: 7px;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bar-track);
+    }
+
+    .step-dot--active {
+      width: 22px;
+      background-color: var(--accent-green);
+    }
+
+    .workspace-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: calc(12px + var(--safe-top)) 16px 11px;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid transparent;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: padding 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 200ms ease,
+                  border-color 200ms ease,
+                  box-shadow 220ms ease;
+    }
+
+    .workspace-header--scrolled {
+      padding: calc(9px + var(--safe-top)) 16px 9px;
+      border-bottom-color: var(--border-color);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    html.dark .workspace-header--scrolled {
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.32);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-left {
+      min-width: 0;
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-title-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .workspace-switcher-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      flex-shrink: 0;
+    }
+
+    .workspace-switcher-btn--demo {
+      background-color: var(--amber-soft);
+      color: var(--accent-amber);
+    }
+
+    .workspace-switcher-btn--business {
+      background-color: var(--green-soft);
+      color: var(--accent-green);
+    }
+
+    .header-subtitle {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin: 3px 0 0 36px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-height: 18px;
+      opacity: 1;
+      transition: max-height 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 180ms ease,
+                  margin 220ms ease;
+    }
+
+    .workspace-header--scrolled .header-subtitle {
+      max-height: 0;
+      opacity: 0;
+      margin-top: 0;
+    }
+
+    .workspace-dropdown {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 8px);
+      width: 280px;
+      max-width: 84vw;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-popover);
+      padding: 6px;
+      z-index: 45;
+    }
+
+    .dropdown-item {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--bg-subcard);
+    }
+
+    .dropdown-item--active-demo {
+      background-color: var(--amber-soft);
+      color: var(--accent-amber);
+      font-weight: 700;
+    }
+
+    .dropdown-item--active-business {
+      background-color: var(--green-soft);
+      color: var(--accent-green);
+      font-weight: 700;
+    }
+
+    .dropdown-item-title {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dropdown-item-sub {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .dropdown-divider {
+      border-top: 1px solid var(--border-color);
+      margin-top: 4px;
+      padding-top: 4px;
+    }
+
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 112px;
+    }
+
+    .stack-lg {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stack-md {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stack-sm {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wallet-hero {
+      background: var(--hero-grad);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      color: #FFFFFF;
+      box-shadow: var(--shadow-hero);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .wallet-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .wallet-hero-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--hero-subtext);
+    }
+
+    .wallet-hero-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--hero-pill-bg);
+      border: 1px solid var(--hero-pill-border);
+      color: #FFFFFF;
+    }
+
+    .hero-balance-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-balance {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: #FFFFFF;
+    }
+
+    .hero-period {
+      font-size: 11px;
+      color: var(--hero-subtext);
+      font-weight: 500;
+    }
+
+    .hero-bar-track {
+      width: 100%;
+      height: 7px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+    }
+
+    .hero-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background-color: #FFFFFF;
+      transition: width 380ms ease;
+    }
+
+    .wallet-hero-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--hero-subtext);
+    }
+
+    .hero-action-link {
+      color: #FFFFFF;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 12px 10px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .quick-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 2px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .quick-tile-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .quick-tile-icon--green {
+      background-color: var(--green-soft);
+      color: var(--accent-green);
+    }
+
+    .quick-tile-icon--blue {
+      background-color: var(--blue-soft);
+      color: var(--accent-blue);
+    }
+
+    .quick-tile-icon--amber {
+      background-color: var(--amber-soft);
+      color: var(--accent-amber);
+    }
+
+    .quick-tile-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card--compact {
+      padding: 13px 14px;
+    }
+
+    .card--getting-started {
+      border: 1.5px solid var(--accent-green);
+    }
+
+    .card--choice-demo {
+      border: 1px solid var(--amber-border);
+    }
+
+    .card--choice-business {
+      border: 1.5px solid var(--accent-green);
+    }
+
+    .subcard {
+      background-color: var(--bg-subcard);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .strip-banner {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .strip-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      flex-shrink: 0;
+    }
+
+    .status-dot--green {
+      background-color: var(--accent-green-bright);
+    }
+
+    .status-dot--amber {
+      background-color: var(--accent-amber-bright);
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .section-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .hero-heading {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin: 8px 0 0;
+    }
+
+    .page-heading {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 2px 0 0;
+    }
+
+    .body-copy {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .disclaimer-text {
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .text-green {
+      color: var(--accent-green);
+    }
+
+    .text-blue {
+      color: var(--accent-blue);
+    }
+
+    .text-amber {
+      color: var(--accent-amber);
+    }
+
+    .text-muted {
+      color: var(--text-muted);
+    }
+
+    .truncate {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: var(--radius-pill);
+      padding: 3px 9px;
+      line-height: 1.3;
+    }
+
+    .badge--upper {
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge--green {
+      background-color: var(--green-soft);
+      color: var(--accent-green);
+    }
+
+    .badge--blue {
+      background-color: var(--blue-soft);
+      color: var(--accent-blue);
+    }
+
+    .badge--amber {
+      background-color: var(--amber-soft);
+      color: var(--accent-amber);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bar-track);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-green);
+      transition: width 360ms ease;
+    }
+
+    .progress-fill--amber {
+      background-color: var(--accent-amber);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .metric-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .metric-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .metric-value {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 4px;
+      color: var(--text-primary);
+    }
+
+    .stat-tile {
+      background-color: var(--bg-subcard);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-tile-label {
+      display: block;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .stat-tile-value {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--hero-grad);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-fab);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subcard);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-verify {
+      padding: 5px 12px;
+      border-radius: 9px;
+      background-color: var(--accent-green);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .btn-proof {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background-color: var(--blue-soft);
+      color: var(--accent-blue);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .btn-proof-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    .link-btn {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-green);
+    }
+
+    .attention-item {
+      width: 100%;
+      padding: 11px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .attention-item:first-child {
+      border-top: none;
+      padding-top: 2px;
+    }
+
+    .attention-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .attention-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .attention-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      background-color: var(--amber-soft);
+      color: var(--accent-amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .attention-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .attention-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .chevron {
+      color: var(--text-muted);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .checklist-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .checklist-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .check-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: var(--radius-pill);
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .check-circle--done {
+      background-color: var(--accent-green);
+      color: #FFFFFF;
+    }
+
+    .check-circle--pending {
+      background-color: var(--amber-soft);
+      color: var(--accent-amber);
+    }
+
+    .line-done {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .tx-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tx-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tx-time {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .tx-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin: 4px 0 0;
+      color: var(--text-primary);
+    }
+
+    .tx-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .tx-amount-col {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .tx-amount {
+      font-size: 14px;
+      font-weight: 800;
+      display: block;
+    }
+
+    .tx-pay-status {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .tx-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .ref-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      background-color: var(--bg-subcard);
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: var(--text-secondary);
+    }
+
+    .ref-missing {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    .tx-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .search-input,
+    .form-input,
+    .form-select {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .subcard .form-input,
+    .subcard .form-select {
+      background-color: var(--bg-card);
+    }
+
+    .search-input:focus,
+    .form-input:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: var(--accent-green);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .filter-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    .filter-pill--active {
+      background-color: var(--accent-green);
+      color: #FFFFFF;
+      border-color: var(--accent-green);
+    }
+
+    .chart-box {
+      width: 100%;
+      height: 170px;
+    }
+
+    .chart-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .legend-swatch--green {
+      background-color: var(--accent-green-bright);
+    }
+
+    .legend-swatch--amber {
+      background-color: var(--accent-amber-bright);
+    }
+
+    .fab-wrap {
+      position: fixed;
+      right: 16px;
+      bottom: calc(74px + var(--safe-bottom));
+      z-index: 30;
+    }
+
+    @media (min-width: 640px) {
+      .fab-wrap {
+        position: absolute;
+        right: 18px;
+      }
+    }
+
+    .fab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--hero-grad);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-fab);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border-color);
+      padding: 6px 16px calc(8px + var(--safe-bottom));
+    }
+
+    @media (min-width: 640px) {
+      .bottom-nav {
+        position: absolute;
+      }
+    }
+
+    .bottom-nav-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      max-width: 430px;
+      margin: 0 auto;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 4px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      gap: 3px;
+    }
+
+    .nav-btn--active {
+      color: var(--accent-green);
+      background-color: var(--green-soft);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background-color: var(--bg-overlay);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 430px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 24px 24px 0 0;
+      padding: 20px 20px calc(22px + var(--safe-bottom));
+      box-shadow: var(--shadow-shell);
+    }
+
+    @media (min-width: 640px) {
+      .modal-sheet {
+        border-radius: var(--radius-xl);
+        padding: 20px;
+      }
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: var(--radius-pill);
+      background-color: var(--border-strong);
+      margin: 0 auto 14px;
+    }
+
+    @media (min-width: 640px) {
+      .sheet-handle {
+        display: none;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .close-btn {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .close-btn:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-subcard);
+    }
+
+    .kind-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background-color: var(--bg-subcard);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kind-tab {
+      padding: 8px 4px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .kind-tab--active {
+      background-color: var(--accent-green);
+      color: #FFFFFF;
+    }
+
+    .proof-preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      margin-top: 8px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .proof-preview-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .proof-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: var(--bg-lightbox);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .overlay-container {
+      width: 100%;
+      max-width: 440px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: var(--radius-xl);
+    }
+
+    .lightbox-stage {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background-color: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 60vh;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      height: auto;
+      max-height: 60vh;
+      object-fit: contain;
+    }
+
+    .statement-sheet {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-shell);
+    }
+
+    .statement-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .statement-tx-row {
+      padding: 8px 0;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      top: calc(16px + var(--safe-top));
+      z-index: 60;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: var(--shadow-popover);
+    }
+
+    .toast--green {
+      background-color: #00A86B;
+      color: #FFFFFF;
+    }
+
+    .toast--amber {
+      background-color: #D97706;
+      color: #FFFFFF;
+    }
+
+    .toast--neutral {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printable-statement-sheet,
+      #printable-statement-sheet * {
+        visibility: visible !important;
+      }
+      #printable-statement-sheet {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        padding: 20px !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <section id="onboarding-screen" class="onboarding-screen hidden">
+      <div class="onboarding-topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-title">TallyO</span>
+            <span class="brand-sub">Financial Evidence Wallet</span>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <span class="idb-status-badge">IndexedDB</span>
+          <button type="button" onclick="cycleThemeMode()" title="Switch Theme (Auto / Light / Dark)" class="theme-pill-btn native-press">
+            <span id="ob-theme-icon"></span>
+            <span id="ob-theme-label">Auto</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="onboarding-body" class="onboarding-body"></div>
+    </section>
+
+    <header id="workspace-header" class="workspace-header hidden">
+      <div class="header-row">
+        <div class="header-left">
+          <div class="header-title-line">
+            <div class="brand-mark brand-mark--sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/>
+              </svg>
+            </div>
+            <span class="brand-title">TallyO</span>
+
+            <button type="button" onclick="toggleWorkspaceDropdown(event)" id="workspace-switcher-btn" class="workspace-switcher-btn workspace-switcher-btn--demo native-press">
+              <span id="workspace-mode-label">Demo Mode</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
+          <p id="header-business-subtitle" class="header-subtitle">Adebayo Provisions &amp; Stores • Warri, Delta</p>
+
+          <div id="workspace-dropdown" class="workspace-dropdown hidden animate-fade-in">
+            <div id="workspace-dropdown-items" class="stack-sm"></div>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <button type="button" onclick="cycleThemeMode()" id="theme-toggle-btn" title="Switch Theme (Auto / Light / Dark)" class="theme-pill-btn native-press">
+            <span id="theme-icon"></span>
+            <span id="theme-label">Auto</span>
+          </button>
+
+          <div class="streak-pill">
+            <span class="streak-dot"></span>
+            <span id="streak-badge-text">18d</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content hidden"></main>
+
+    <div id="workspace-fab" class="fab-wrap hidden">
+      <button type="button" onclick="openRecordModal('sale')" class="fab-btn native-press">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </svg>
+        <span>+ Record</span>
+      </button>
+    </div>
+
+    <nav id="workspace-nav" class="bottom-nav hidden">
+      <div class="bottom-nav-inner">
+        <button type="button" onclick="switchTab('home')" id="nav-home" class="nav-btn nav-btn--active native-press">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+          </svg>
+          <span>Home</span>
+        </button>
+
+        <button type="button" onclick="switchTab('records')" id="nav-records" class="nav-btn native-press">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 7h6m-6 4h4" />
+          </svg>
+          <span>Records</span>
+        </button>
+
+        <button type="button" onclick="switchTab('profile')" id="nav-profile" class="nav-btn native-press">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          <span>Profile</span>
+        </button>
+      </div>
+    </nav>
+
+    <div id="modal-backdrop" class="modal-backdrop hidden" onclick="handleBackdropClick(event)">
+      <div id="modal-sheet" class="modal-sheet animate-fade-in">
+        <div class="sheet-handle"></div>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <div id="overlay-backdrop" class="overlay-backdrop hidden" onclick="handleOverlayBackdropClick(event)">
+      <div id="overlay-content" class="overlay-container animate-fade-in"></div>
+    </div>
+
+    <div id="toast" class="toast toast--neutral hidden"></div>
+  </div>
+
+  <script>
+    const IDB_CONFIG = {
+      dbName: 'TallyOEvidenceStore',
+      version: 1,
+      storeName: 'workspaces',
+      fallbackPrefix: 'tallyo_evidence_fb_v1:'
+    };
+
+    const storageMeta = {
+      engine: 'IndexedDB',
+      lastSaved: 'Ready'
+    };
+
+    const memoryFallback = new Map();
+    let idbConn = null;
+
+    function refreshStorageBadges() {
+      const label = storageMeta.engine === 'IndexedDB'
+        ? `IndexedDB • ${storageMeta.lastSaved}`
+        : `Local • ${storageMeta.lastSaved}`;
+      document.querySelectorAll('.idb-status-badge').forEach(badge => {
+        badge.textContent = label;
+      });
+    }
+
+    function openTallyOIDB() {
+      return new Promise((resolve) => {
+        if (idbConn) {
+          resolve(idbConn);
+          return;
+        }
+        if (!('indexedDB' in window) || !window.indexedDB) {
+          storageMeta.engine = 'Fallback';
+          resolve(null);
+          return;
+        }
+
+        try {
+          const req = window.indexedDB.open(IDB_CONFIG.dbName, IDB_CONFIG.version);
+          req.onupgradeneeded = (event) => {
+            const db = event.target.result;
+            if (!db.objectStoreNames.contains(IDB_CONFIG.storeName)) {
+              db.createObjectStore(IDB_CONFIG.storeName, { keyPath: 'key' });
+            }
+          };
+          req.onsuccess = (event) => {
+            idbConn = event.target.result;
+            storageMeta.engine = 'IndexedDB';
+            resolve(idbConn);
+          };
+          req.onerror = () => {
+            storageMeta.engine = 'Fallback';
+            resolve(null);
+          };
+        } catch (err) {
+          storageMeta.engine = 'Fallback';
+          resolve(null);
+        }
+      });
+    }
+
+    async function readFromStore(key) {
+      const db = await openTallyOIDB();
+      if (db) {
+        try {
+          return await new Promise((resolve) => {
+            const tx = db.transaction(IDB_CONFIG.storeName, 'readonly');
+            const store = tx.objectStore(IDB_CONFIG.storeName);
+            const req = store.get(key);
+            req.onsuccess = () => resolve(req.result ? req.result.data : null);
+            req.onerror = () => resolve(null);
+          });
+        } catch (err) {
+          storageMeta.engine = 'Fallback';
+        }
+      }
+
+      if (memoryFallback.has(key)) {
+        return memoryFallback.get(key);
+      }
+
+      try {
+        const raw = window.localStorage.getItem(IDB_CONFIG.fallbackPrefix + key);
+        return raw ? JSON.parse(raw) : null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    async function writeToStore(key, data) {
+      const stamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const db = await openTallyOIDB();
+
+      if (db) {
+        try {
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_CONFIG.storeName, 'readwrite');
+            const store = tx.objectStore(IDB_CONFIG.storeName);
+            const req = store.put({ key, data, updatedAt: Date.now() });
+            req.onsuccess = () => resolve();
+            req.onerror = () => reject(req.error);
+          });
+          storageMeta.engine = 'IndexedDB';
+          storageMeta.lastSaved = `Saved ${stamp}`;
+          refreshStorageBadges();
+          return;
+        } catch (err) {
+          storageMeta.engine = 'Fallback';
+        }
+      }
+
+      memoryFallback.set(key, data);
+      try {
+        window.localStorage.setItem(IDB_CONFIG.fallbackPrefix + key, JSON.stringify(data));
+      } catch (err) {
+        // Storage quota or private mode fallback
+      }
+      storageMeta.lastSaved = `Saved ${stamp}`;
+      refreshStorageBadges();
+    }
+
+    const themeController = {
+      mode: 'auto',
+      mql: window.matchMedia('(prefers-color-scheme: dark)')
+    };
+
+    function isDarkActive() {
+      if (themeController.mode === 'dark') return true;
+      if (themeController.mode === 'light') return false;
+      return Boolean(themeController.mql && themeController.mql.matches);
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', isDarkActive());
+      updateThemeButtons();
+      if (state.hasCompletedOnboarding && state.activeTab === 'profile') {
+        renderCurrentView();
+      }
+    }
+
+    function updateThemeButtons() {
+      const targets = [
+        { icon: 'theme-icon', label: 'theme-label' },
+        { icon: 'ob-theme-icon', label: 'ob-theme-label' }
+      ];
+
+      let label = 'Auto';
+      let icon = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>`;
+
+      if (themeController.mode === 'light') {
+        label = 'Light';
+        icon = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+      } else if (themeController.mode === 'dark') {
+        label = 'Dark';
+        icon = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>`;
+      }
+
+      targets.forEach(({ icon: iconId, label: labelId }) => {
+        const iconEl = document.getElementById(iconId);
+        const labelEl = document.getElementById(labelId);
+        if (iconEl) iconEl.innerHTML = icon;
+        if (labelEl) labelEl.textContent = label;
+      });
+    }
+
+    async function cycleThemeMode() {
+      const sequence = ['auto', 'light', 'dark'];
+      const next = sequence[(sequence.indexOf(themeController.mode) + 1) % sequence.length];
+      themeController.mode = next;
+      applyTheme();
+      await saveAllState();
+      showToast(`Display theme: ${next.toUpperCase()}`, 'neutral');
+    }
+
+    if (themeController.mql && themeController.mql.addEventListener) {
+      themeController.mql.addEventListener('change', () => {
+        if (themeController.mode === 'auto') {
+          applyTheme();
+        }
+      });
+    }
+
+    function buildDemoWorkspace() {
+      return {
+        ownerName: 'Adebayo Ogunleye',
+        ownerContact: 'adebayo@tallyo-demo.ng',
+        businessName: 'Adebayo Provisions & Stores',
+        businessCategory: 'Retail & Provisions',
+        businessLocation: 'Warri, Delta',
+        currencyCode: 'NGN',
+        currencySymbol: '₦',
+        openingBalance: 250000,
+        reportingPeriod: 'Jun – Nov 2026',
+        streakDays: 18,
+        showGettingStarted: false,
+
+        revenue: 2400000,
+        expenses: 840000,
+        receivables: 160000,
+        totalRecordsCount: 126,
+
+        evidence: {
+          timelyLogging: 82,
+          receiptCoverage: 56,
+          paymentReconciliation: 62
+        },
+
+        attention: {
+          missingRefsCount: 12,
+          missingReceiptsCount: 5,
+          openCreditBalances: [
+            { id: 'CR-101', customer: 'Mama Tunde Bakery', amount: 85000, daysOpen: 4 },
+            { id: 'CR-102', customer: 'Chinedu Provisions', amount: 45000, daysOpen: 6 },
+            { id: 'CR-103', customer: 'Kemi Catering Services', amount: 30000, daysOpen: 9 }
+          ]
+        },
+
+        items: [
+          { id: 'demo-i1', code: 'PRV-01', name: 'Peak Evaporated Milk (Carton)', unit: 'cartons', qty: 14, wac: 28500, sellPrice: 32000 },
+          { id: 'demo-i2', code: 'PRV-02', name: 'Golden Penny Flour (50kg Bag)', unit: 'bags', qty: 9, wac: 54000, sellPrice: 61000 },
+          { id: 'demo-i3', code: 'PRV-03', name: "Devon King's Veg Oil (25L)", unit: 'kegs', qty: 6, wac: 48000, sellPrice: 54500 }
+        ],
+
+        transactions: [
+          {
+            id: 'TX-2048',
+            type: 'SALE',
+            title: 'Sale: 2x Golden Penny Flour (50kg)',
+            amount: 122000,
+            status: 'verified',
+            paymentStatus: 'Paid',
+            paymentRef: 'NIP/GTB/99482104',
+            hasReceipt: true,
+            receiptImage: null,
+            receiptSizeKb: 112,
+            timestamp: 'Today, 06:15 AM',
+            note: 'Transfer screenshot & ref attached'
+          },
+          {
+            id: 'TX-2047',
+            type: 'PURCHASE',
+            title: 'Purchase: 6x Peak Evaporated Milk',
+            amount: 171000,
+            status: 'needs_evidence',
+            paymentStatus: 'Paid',
+            paymentRef: 'POS-441029',
+            hasReceipt: false,
+            receiptImage: null,
+            timestamp: 'Yesterday, 04:15 PM',
+            note: 'Missing supplier receipt image'
+          },
+          {
+            id: 'TX-2046',
+            type: 'SALE',
+            title: 'Credit Sale: Mama Tunde Bakery',
+            amount: 85000,
+            status: 'needs_evidence',
+            paymentStatus: 'Credit',
+            paymentRef: '',
+            hasReceipt: false,
+            receiptImage: null,
+            timestamp: 'Yesterday, 01:20 PM',
+            note: 'Missing settlement reference'
+          },
+          {
+            id: 'TX-2045',
+            type: 'LOSS',
+            title: "Loss / Damage: 1x Devon King's Veg Oil (25L)",
+            amount: 48000,
+            status: 'loss',
+            paymentStatus: 'Adjusted',
+            paymentRef: 'ADJ-019',
+            hasReceipt: false,
+            receiptImage: null,
+            timestamp: '2 days ago',
+            note: 'Recorded at weighted-average cost'
+          },
+          {
+            id: 'TX-2044',
+            type: 'EXPENSE',
+            title: 'Expense: Generator Fuel & Power',
+            amount: 34500,
+            status: 'verified',
+            paymentStatus: 'Paid',
+            paymentRef: 'TRF-78312',
+            hasReceipt: true,
+            receiptImage: null,
+            receiptSizeKb: 94,
+            timestamp: '2 days ago',
+            note: 'Fuel receipt & transfer ref attached'
+          }
+        ],
+
+        monthlyHistory: [
+          { month: 'Jun', rev: 1.55, exp: 0.68 },
+          { month: 'Jul', rev: 1.72, exp: 0.71 },
+          { month: 'Aug', rev: 1.90, exp: 0.75 },
+          { month: 'Sep', rev: 2.08, exp: 0.79 },
+          { month: 'Oct', rev: 2.25, exp: 0.82 },
+          { month: 'Nov', rev: 2.40, exp: 0.84 }
+        ]
+      };
+    }
+
+    function buildFreshBusinessWorkspace(setup) {
+      const symbols = { NGN: '₦', USD: '$', GBP: '£' };
+      const code = setup.currencyCode || 'NGN';
+      const symbol = symbols[code] || '₦';
+      const monthLabel = new Date().toLocaleDateString('en-US', { month: 'short' });
+
+      return {
+        ownerName: setup.ownerName || 'Business Owner',
+        ownerContact: setup.ownerContact || '',
+        businessName: setup.businessName || 'My Business',
+        businessCategory: setup.businessCategory || 'Retail & Provisions',
+        businessLocation: setup.businessLocation || 'Warri, Delta',
+        currencyCode: code,
+        currencySymbol: symbol,
+        openingBalance: Number(setup.openingBalance) || 0,
+        reportingPeriod: `${monthLabel} 2026 (Live Evidence)`,
+        streakDays: 0,
+        showGettingStarted: true,
+
+        revenue: 0,
+        expenses: 0,
+        receivables: 0,
+        totalRecordsCount: 0,
+
+        evidence: {
+          timelyLogging: 0,
+          receiptCoverage: 0,
+          paymentReconciliation: 0
+        },
+
+        attention: {
+          missingRefsCount: 0,
+          missingReceiptsCount: 0,
+          openCreditBalances: []
+        },
+
+        items: [],
+        transactions: [],
+
+        monthlyHistory: [
+          { month: 'Jun', rev: 0, exp: 0 },
+          { month: 'Jul', rev: 0, exp: 0 },
+          { month: 'Aug', rev: 0, exp: 0 },
+          { month: 'Sep', rev: 0, exp: 0 },
+          { month: 'Oct', rev: 0, exp: 0 },
+          { month: monthLabel, rev: 0, exp: 0 }
+        ]
+      };
+    }
+
+    const state = {
+      hasAccount: false,
+      hasCompletedOnboarding: false,
+      onboardingStep: 1,
+      activeMode: 'demo',
+      demoWorkspace: null,
+      userWorkspace: null,
+      draftBusiness: {
+        ownerName: '',
+        ownerContact: '',
+        businessName: '',
+        businessCategory: 'Retail & Provisions',
+        businessLocation: 'Warri, Delta',
+        currencyCode: 'NGN',
+        openingBalance: ''
+      },
+      activeTab: 'home',
+      recordsFilter: 'all',
+      recordsSearch: '',
+      pendingProof: {
+        dataUrl: null,
+        sizeKb: 0
+      },
+      ...buildDemoWorkspace()
+    };
+
+    function extractWorkspaceSnapshot() {
+      const {
+        hasAccount,
+        hasCompletedOnboarding,
+        onboardingStep,
+        activeMode,
+        demoWorkspace,
+        userWorkspace,
+        draftBusiness,
+        activeTab,
+        recordsFilter,
+        recordsSearch,
+        pendingProof,
+        ...ws
+      } = state;
+      return JSON.parse(JSON.stringify(ws));
+    }
+
+    async function saveAllState() {
+      const snap = extractWorkspaceSnapshot();
+      if (state.activeMode === 'business' && state.userWorkspace) {
+        state.userWorkspace = snap;
+        state.hasAccount = true;
+      } else {
+        state.demoWorkspace = snap;
+      }
+
+      await writeToStore('meta', {
+        hasAccount: Boolean(state.hasAccount && state.userWorkspace),
+        hasCompletedOnboarding: state.hasCompletedOnboarding,
+        onboardingStep: state.onboardingStep,
+        activeMode: state.activeMode,
+        themeMode: themeController.mode,
+        draftBusiness: state.draftBusiness
+      });
+
+      if (state.demoWorkspace) {
+        await writeToStore('demo_workspace', state.demoWorkspace);
+      }
+      if (state.userWorkspace) {
+        await writeToStore('user_workspace', state.userWorkspace);
+      }
+    }
+
+    async function initializeFromStorage() {
+      const meta = await readFromStore('meta');
+      const savedDemo = await readFromStore('demo_workspace');
+      const savedUser = await readFromStore('user_workspace');
+
+      if (meta && meta.themeMode) {
+        themeController.mode = meta.themeMode;
+      }
+      if (meta && meta.draftBusiness) {
+        state.draftBusiness = { ...state.draftBusiness, ...meta.draftBusiness };
+      }
+
+      state.demoWorkspace = savedDemo || buildDemoWorkspace();
+
+      if (savedUser && savedUser.businessName) {
+        state.userWorkspace = savedUser;
+        state.hasAccount = true;
+      } else {
+        state.userWorkspace = null;
+        state.hasAccount = false;
+      }
+
+      if (state.hasAccount && state.userWorkspace) {
+        const targetMode = (meta && meta.activeMode === 'demo') ? 'demo' : 'business';
+        loadModeIntoState(targetMode);
+        state.hasCompletedOnboarding = true;
+      } else {
+        loadModeIntoState('demo');
+        state.hasCompletedOnboarding = false;
+        state.onboardingStep = 1;
+      }
+
+      refreshStorageBadges();
+    }
+
+    function loadModeIntoState(mode) {
+      if (mode === 'business' && state.userWorkspace) {
+        state.activeMode = 'business';
+        Object.assign(state, JSON.parse(JSON.stringify(state.userWorkspace)));
+      } else {
+        state.activeMode = 'demo';
+        const baseDemo = state.demoWorkspace || buildDemoWorkspace();
+        Object.assign(state, JSON.parse(JSON.stringify(baseDemo)));
+        attachDemoProofPreviews();
+      }
+      state.activeTab = 'home';
+      state.recordsFilter = 'all';
+      state.recordsSearch = '';
+      state.pendingProof = { dataUrl: null, sizeKb: 0 };
+      syncHeaderUI();
+    }
+
+    function syncHeaderUI() {
+      const modeLabel = document.getElementById('workspace-mode-label');
+      const modeBtn = document.getElementById('workspace-switcher-btn');
+      const subtitle = document.getElementById('header-business-subtitle');
+      const streakEl = document.getElementById('streak-badge-text');
+
+      if (modeLabel && modeBtn) {
+        if (state.activeMode === 'business') {
+          modeLabel.textContent = 'Your Business';
+          modeBtn.className = 'workspace-switcher-btn workspace-switcher-btn--business native-press';
+        } else {
+          modeLabel.textContent = 'Demo Mode';
+          modeBtn.className = 'workspace-switcher-btn workspace-switcher-btn--demo native-press';
+        }
+      }
+
+      if (subtitle) {
+        subtitle.textContent = `${state.businessName} • ${state.businessLocation}`;
+      }
+      if (streakEl) {
+        streakEl.textContent = `${state.streakDays}d`;
+      }
+    }
+
+    function toggleWorkspaceDropdown(event) {
+      if (event) event.stopPropagation();
+      const menu = document.getElementById('workspace-dropdown');
+      if (!menu) return;
+
+      if (!menu.classList.contains('hidden')) {
+        menu.classList.add('hidden');
+        return;
+      }
+
+      const businessName = (state.userWorkspace && state.userWorkspace.businessName) || 'Your Business';
+      const demoName = (state.demoWorkspace && state.demoWorkspace.businessName) || 'Adebayo Provisions & Stores';
+      const isDemo = state.activeMode === 'demo';
+
+      let html = `
+        <button type="button" onclick="switchWorkspaceMode('demo')" class="dropdown-item ${isDemo ? 'dropdown-item--active-demo' : ''}">
+          <div style="min-width:0;">
+            <span class="dropdown-item-title">Demo Mode • ${demoName}</span>
+            <span class="dropdown-item-sub">Sample NGN evidence (~68%)</span>
+          </div>
+          ${isDemo ? '<span style="font-size:10px;font-weight:700;flex-shrink:0;">Active</span>' : ''}
+        </button>
+      `;
+
+      if (state.hasAccount && state.userWorkspace) {
+        const isBiz = state.activeMode === 'business';
+        html += `
+          <button type="button" onclick="switchWorkspaceMode('business')" class="dropdown-item ${isBiz ? 'dropdown-item--active-business' : ''}">
+            <div style="min-width:0;">
+              <span class="dropdown-item-title">Your Business • ${businessName}</span>
+              <span class="dropdown-item-sub">Live business evidence workspace</span>
+            </div>
+            ${isBiz ? '<span style="font-size:10px;font-weight:700;flex-shrink:0;">Active</span>' : ''}
+          </button>
+        `;
+      } else {
+        html += `
+          <button type="button" onclick="closeWorkspaceDropdown(); openOnboarding(3);" class="dropdown-item">
+            <div>
+              <span class="dropdown-item-title text-green" style="font-weight:600;">+ Create Your Business</span>
+              <span class="dropdown-item-sub">Start cleanly at 0% &amp; ₦0</span>
+            </div>
+          </button>
+        `;
+      }
+
+      html += `
+        <div class="dropdown-divider">
+          <button type="button" onclick="closeWorkspaceDropdown(); openOnboarding(2);" class="dropdown-item" style="padding:8px 12px;font-size:11px;color:var(--text-muted);">
+            Onboarding / Create Another Business
+          </button>
+        </div>
+      `;
+
+      document.getElementById('workspace-dropdown-items').innerHTML = html;
+      menu.classList.remove('hidden');
+    }
+
+    function closeWorkspaceDropdown() {
+      const menu = document.getElementById('workspace-dropdown');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    async function switchWorkspaceMode(targetMode) {
+      closeWorkspaceDropdown();
+      if (state.activeMode === targetMode) return;
+
+      if (targetMode === 'business' && !state.userWorkspace) {
+        openOnboarding(3);
+        return;
+      }
+
+      const currentSnap = extractWorkspaceSnapshot();
+      if (state.activeMode === 'business') {
+        state.userWorkspace = currentSnap;
+      } else {
+        state.demoWorkspace = currentSnap;
+      }
+
+      loadModeIntoState(targetMode);
+      await saveAllState();
+      renderCurrentView();
+      showToast(targetMode === 'business' ? `Switched to ${state.businessName}` : 'Switched to Demo Mode', targetMode === 'business' ? 'green' : 'amber');
+    }
+
+    document.addEventListener('click', () => {
+      closeWorkspaceDropdown();
+    });
+
+    document.addEventListener('contextmenu', (e) => {
+      const target = e.target;
+      if (!target) return;
+      if (target.closest('input, textarea, select, [contenteditable="true"], .ref-code, .selectable')) {
+        return;
+      }
+      e.preventDefault();
+    });
+
+    function openOnboarding(step = 1) {
+      state.hasCompletedOnboarding = false;
+      state.onboardingStep = step;
+      closeWorkspaceDropdown();
+      closeModal();
+      closeOverlay();
+
+      document.getElementById('onboarding-screen').classList.remove('hidden');
+      document.getElementById('workspace-header').classList.add('hidden');
+      document.getElementById('main-content').classList.add('hidden');
+      document.getElementById('workspace-fab').classList.add('hidden');
+      document.getElementById('workspace-nav').classList.add('hidden');
+
+      applyTheme();
+      refreshStorageBadges();
+      renderOnboarding();
+    }
+
+    async function launchWorkspace(mode) {
+      loadModeIntoState(mode);
+      state.hasCompletedOnboarding = true;
+
+      document.getElementById('onboarding-screen').classList.add('hidden');
+      document.getElementById('workspace-header').classList.remove('hidden');
+      document.getElementById('main-content').classList.remove('hidden');
+      document.getElementById('workspace-fab').classList.remove('hidden');
+      document.getElementById('workspace-nav').classList.remove('hidden');
+
+      switchTab('home');
+      refreshStorageBadges();
+      await saveAllState();
+    }
+
+    async function selectDemoFromOnboarding() {
+      await launchWorkspace('demo');
+      showToast('Demo Mode active', 'amber');
+    }
+
+    async function handleCreateBusiness(event) {
+      event.preventDefault();
+      const ownerName = document.getElementById('ob-owner-name').value.trim();
+      const ownerContact = document.getElementById('ob-owner-contact').value.trim();
+      const businessName = document.getElementById('ob-business-name').value.trim();
+      const businessCategory = document.getElementById('ob-business-category').value;
+      const businessLocation = document.getElementById('ob-business-location').value.trim();
+      const currencyCode = document.getElementById('ob-currency').value;
+      const openingBalance = document.getElementById('ob-opening-balance').value;
+
+      if (!ownerName || !businessName) {
+        showToast('Enter your name and business name to continue.', 'amber');
+        return;
+      }
+
+      state.draftBusiness = {
+        ownerName,
+        ownerContact,
+        businessName,
+        businessCategory,
+        businessLocation: businessLocation || 'Warri, Delta',
+        currencyCode,
+        openingBalance
+      };
+
+      state.userWorkspace = buildFreshBusinessWorkspace(state.draftBusiness);
+      state.hasAccount = true;
+
+      await launchWorkspace('business');
+      showToast(`${businessName} created at 0% completeness`, 'green');
+    }
+
+    function renderOnboarding() {
+      const box = document.getElementById('onboarding-body');
+      if (!box) return;
+
+      if (state.onboardingStep === 1) {
+        box.innerHTML = `
+          <div class="stack-md animate-fade-in">
+            <div class="step-header">
+              <span class="text-green">Step 1 of 3 • Financial Evidence</span>
+              <div class="step-dots">
+                <span class="step-dot step-dot--active"></span>
+                <span class="step-dot"></span>
+                <span class="step-dot"></span>
+              </div>
+            </div>
+
+            <div class="card">
+              <span class="badge badge--green badge--upper">Structured Financial Evidence</span>
+              <h1 class="hero-heading">Turn daily operations into <span class="text-green">verifiable records.</span></h1>
+              <p class="body-copy" style="margin-top:8px;">
+                TallyO helps small businesses capture activity, back numbers with receipts and payment references, track consistency over time, and present structured evidence.
+              </p>
+            </div>
+
+            <div class="grid-2">
+              <div class="card card--compact">
+                <span style="font-size:10px;font-weight:700;" class="text-green">1. CAPTURE</span>
+                <p class="attention-title" style="margin-top:2px;">Daily Activity</p>
+                <p class="attention-sub">Log sales, purchases, expenses &amp; losses.</p>
+              </div>
+              <div class="card card--compact">
+                <span style="font-size:10px;font-weight:700;" class="text-green">2. ORGANISE</span>
+                <p class="attention-title" style="margin-top:2px;">Attach Proof</p>
+                <p class="attention-sub">Link receipts, refs &amp; cost basis cleanly.</p>
+              </div>
+              <div class="card card--compact">
+                <span style="font-size:10px;font-weight:700;" class="text-amber">3. ANALYSE</span>
+                <p class="attention-title" style="margin-top:2px;">Spot Evidence Gaps</p>
+                <p class="attention-sub">Resolve missing refs &amp; unverified items.</p>
+              </div>
+              <div class="card card--compact">
+                <span style="font-size:10px;font-weight:700;" class="text-green">4. PRESENT</span>
+                <p class="attention-title" style="margin-top:2px;">Shareable Proof</p>
+                <p class="attention-sub">Export PNG Evidence Card or statement.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-sm" style="padding-top:16px;">
+            <button type="button" onclick="state.onboardingStep = 2; renderOnboarding();" class="btn-primary native-press">
+              Continue
+            </button>
+            ${(state.hasAccount && state.userWorkspace) ? `
+              <button type="button" onclick="launchWorkspace('business')" class="btn-secondary native-press">
+                Open ${state.userWorkspace.businessName}
+              </button>
+            ` : ''}
+          </div>
+        `;
+      } else if (state.onboardingStep === 2) {
+        box.innerHTML = `
+          <div class="stack-md animate-fade-in">
+            <div class="step-header">
+              <button type="button" onclick="state.onboardingStep = 1; renderOnboarding();" class="link-btn">← Back</button>
+              <span>Step 2 of 3 • Demo Mode or Your Business</span>
+              <div class="step-dots">
+                <span class="step-dot"></span>
+                <span class="step-dot step-dot--active"></span>
+                <span class="step-dot"></span>
+              </div>
+            </div>
+
+            <div>
+              <h1 class="page-heading" style="font-size:20px;">Choose how to begin</h1>
+              <p class="section-subtitle">Jump into Demo Mode with sample NGN records or create your own business starting clean at 0%.</p>
+            </div>
+
+            <div class="card card--compact card--choice-demo stack-sm">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span class="attention-title" style="font-size:14px;">Enter Demo Mode</span>
+                <span class="badge badge--amber">Demo Mode (~68%)</span>
+              </div>
+              <p class="body-copy">
+                Explore <strong>Adebayo Provisions &amp; Stores</strong> with preloaded NGN records, verification prompts, receipt lightbox, and PNG/HTML exports.
+              </p>
+              <button type="button" onclick="selectDemoFromOnboarding()" class="btn-secondary native-press">
+                Enter Demo Mode
+              </button>
+            </div>
+
+            <div class="card card--compact card--choice-business stack-sm">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span class="attention-title" style="font-size:14px;">Create Your Own Business</span>
+                <span class="badge badge--green">Starts at 0% &amp; ₦0</span>
+              </div>
+              <p class="body-copy">
+                Sign up and enter your business details to build authentic financial evidence from scratch with a dismissible 3-step Getting Started checklist.
+              </p>
+              <button type="button" onclick="state.onboardingStep = 3; renderOnboarding();" class="btn-primary native-press">
+                Create Your Own Business
+              </button>
+            </div>
+          </div>
+
+          <p class="disclaimer-text" style="text-align:center;padding-top:12px;">
+            Illustrative completeness indicator, not a credit score or lender assessment.
+          </p>
+        `;
+      } else {
+        const d = state.draftBusiness;
+        box.innerHTML = `
+          <div class="stack-md animate-fade-in">
+            <div class="step-header">
+              <button type="button" onclick="state.onboardingStep = 2; renderOnboarding();" class="link-btn">← Back</button>
+              <span>Step 3 of 3 • Sign Up &amp; Business Setup</span>
+              <div class="step-dots">
+                <span class="step-dot"></span>
+                <span class="step-dot"></span>
+                <span class="step-dot step-dot--active"></span>
+              </div>
+            </div>
+
+            <div>
+              <h1 class="page-heading" style="font-size:20px;">Create your business profile</h1>
+              <p class="section-subtitle">Persisted in IndexedDB so opening TallyO later brings you straight back.</p>
+            </div>
+
+            <form onsubmit="handleCreateBusiness(event)" class="stack-sm">
+              <div>
+                <label class="form-label" for="ob-owner-name">Owner Name *</label>
+                <input id="ob-owner-name" type="text" required value="${d.ownerName}" placeholder="e.g. Tamunoemi Briggs" class="form-input" />
+              </div>
+
+              <div>
+                <label class="form-label" for="ob-owner-contact">Email or Phone</label>
+                <input id="ob-owner-contact" type="text" value="${d.ownerContact}" placeholder="e.g. name@business.ng or 080..." class="form-input" />
+              </div>
+
+              <div>
+                <label class="form-label" for="ob-business-name">Business Name *</label>
+                <input id="ob-business-name" type="text" required value="${d.businessName}" placeholder="e.g. Briggs Enterprise" class="form-input" />
+              </div>
+
+              <div class="grid-2">
+                <div>
+                  <label class="form-label" for="ob-business-category">Business Sector</label>
+                  <select id="ob-business-category" class="form-select">
+                    <option value="Retail & Provisions" ${d.businessCategory === 'Retail & Provisions' ? 'selected' : ''}>Retail &amp; Provisions</option>
+                    <option value="Fashion & Tailoring" ${d.businessCategory === 'Fashion & Tailoring' ? 'selected' : ''}>Fashion &amp; Tailoring</option>
+                    <option value="Food & Catering" ${d.businessCategory === 'Food & Catering' ? 'selected' : ''}>Food &amp; Catering</option>
+                    <option value="Electronics & Accessories" ${d.businessCategory === 'Electronics & Accessories' ? 'selected' : ''}>Electronics &amp; Accessories</option>
+                    <option value="Trading & Services" ${d.businessCategory === 'Trading & Services' ? 'selected' : ''}>Trading &amp; Services</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="form-label" for="ob-currency">Currency</label>
+                  <select id="ob-currency" class="form-select">
+                    <option value="NGN" ${d.currencyCode === 'NGN' ? 'selected' : ''}>NGN (₦)</option>
+                    <option value="USD" ${d.currencyCode === 'USD' ? 'selected' : ''}>USD ($)</option>
+                    <option value="GBP" ${d.currencyCode === 'GBP' ? 'selected' : ''}>GBP (£)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div>
+                  <label class="form-label" for="ob-business-location">City / State</label>
+                  <input id="ob-business-location" type="text" value="${d.businessLocation}" placeholder="Warri, Delta" class="form-input" />
+                </div>
+
+                <div>
+                  <label class="form-label" for="ob-opening-balance">Opening Cash (Optional)</label>
+                  <input id="ob-opening-balance" type="number" min="0" value="${d.openingBalance}" placeholder="0" class="form-input" />
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary native-press" style="margin-top:6px;">
+                Create Business &amp; Start at 0%
+              </button>
+            </form>
+          </div>
+        `;
+      }
+    }
+
+    function makeSampleReceiptDataUrl(title, refText, amountText) {
+      const c = document.createElement('canvas');
+      c.width = 560;
+      c.height = 700;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      ctx.fillStyle = '#059669';
+      ctx.fillRect(0, 0, c.width, 88);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 24px Inter, sans-serif';
+      ctx.fillText('TALLYO • EVIDENCE PROOF', 30, 44);
+      ctx.font = '13px Inter, sans-serif';
+      ctx.fillText('Receipt / Settlement Reference Attachment', 30, 69);
+
+      ctx.fillStyle = '#0F172A';
+      ctx.font = 'bold 19px Inter, sans-serif';
+      ctx.fillText(title.slice(0, 40), 30, 140);
+
+      ctx.strokeStyle = '#E2E8F0';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(30, 168);
+      ctx.lineTo(530, 168);
+      ctx.stroke();
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '15px Inter, sans-serif';
+      ctx.fillText('Reference:', 30, 212);
+      ctx.fillStyle = '#0F172A';
+      ctx.font = 'bold 17px Inter, sans-serif';
+      ctx.fillText(refText || 'Attached Proof', 150, 212);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '15px Inter, sans-serif';
+      ctx.fillText('Amount:', 30, 256);
+      ctx.fillStyle = '#059669';
+      ctx.font = 'bold 22px Inter, sans-serif';
+      ctx.fillText(amountText, 150, 256);
+
+      ctx.fillStyle = '#F8FAFC';
+      ctx.fillRect(30, 304, 500, 240);
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.strokeRect(30, 304, 500, 240);
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '600 15px Inter, sans-serif';
+      ctx.fillText('• Verified Evidence Record', 52, 352);
+      ctx.fillText('• Stored Locally in IndexedDB', 52, 392);
+      ctx.fillText('• Linked to Financial Ledger', 52, 432);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '12px Inter, sans-serif';
+      ctx.fillText('Demo proof attachment for Evidence Lightbox preview.', 30, 610);
+
+      return c.toDataURL('image/jpeg', 0.72);
+    }
+
+    function attachDemoProofPreviews() {
+      if (state.activeMode !== 'demo') return;
+      state.transactions.forEach(tx => {
+        if (tx.hasReceipt && !tx.receiptImage) {
+          tx.receiptImage = makeSampleReceiptDataUrl(tx.title, tx.paymentRef, formatExactMoney(tx.amount));
+        }
+      });
+    }
+
+    function handleReceiptUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showToast('Please select a receipt or transfer screenshot image.', 'amber');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const maxW = 900;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxW) {
+              h = Math.round((h * maxW) / w);
+              w = maxW;
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const compressedUrl = canvas.toDataURL('image/jpeg', 0.72);
+            const rawBytes = compressedUrl.split(',')[1].length * 0.75;
+            const kb = Math.max(10, Math.round(rawBytes / 1024));
+
+            state.pendingProof = { dataUrl: compressedUrl, sizeKb: kb };
+
+            const box = document.getElementById('proof-preview-box');
+            const imgEl = document.getElementById('proof-preview-img');
+            const metaEl = document.getElementById('proof-preview-meta');
+
+            if (box && imgEl && metaEl) {
+              imgEl.src = compressedUrl;
+              metaEl.textContent = `Compressed JPEG • ${kb} KB (${w}×${h})`;
+              box.classList.remove('hidden');
+            }
+
+            showToast(`Proof compressed to ${kb} KB`, 'green');
+          } catch (err) {
+            showToast('Unable to process image file.', 'amber');
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearPendingProof() {
+      state.pendingProof = { dataUrl: null, sizeKb: 0 };
+      const input = document.getElementById('proof-file-input');
+      if (input) input.value = '';
+      const box = document.getElementById('proof-preview-box');
+      if (box) box.classList.add('hidden');
+    }
+
+    function openEvidenceLightbox(txId) {
+      const tx = state.transactions.find(t => t.id === txId);
+      if (!tx) return;
+
+      const src = tx.receiptImage || makeSampleReceiptDataUrl(
+        tx.title,
+        tx.paymentRef || 'Unreferenced',
+        formatExactMoney(tx.amount)
+      );
+
+      openOverlay(`
+        <div class="card stack-md" style="padding:16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="min-width:0;">
+              <span class="badge badge--green badge--upper">Evidence Lightbox</span>
+              <h3 class="attention-title truncate" style="font-size:14px;margin-top:4px;">${tx.title}</h3>
+            </div>
+            <button type="button" onclick="closeOverlay()" class="close-btn">✕</button>
+          </div>
+
+          <div class="lightbox-stage">
+            <img src="${src}" alt="Attached evidence proof" class="lightbox-img" />
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;" class="text-muted">
+            <span>Amount: <strong style="color:var(--text-primary);">${formatExactMoney(tx.amount)}</strong></span>
+            <span>${tx.paymentRef ? 'Ref: ' + tx.paymentRef : 'No reference'}</span>
+          </div>
+        </div>
+      `);
+    }
+
+    function formatCompactMoney(amount) {
+      const sym = state.currencySymbol || '₦';
+      const n = Number(amount) || 0;
+      if (n >= 1000000) {
+        return sym + (n / 1000000).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1') + 'm';
+      }
+      if (n >= 10000) {
+        return sym + Math.round(n / 1000).toLocaleString() + 'k';
+      }
+      return sym + Math.round(n).toLocaleString();
+    }
+
+    function formatExactMoney(amount) {
+      const sym = state.currencySymbol || '₦';
+      return sym + Math.round(Number(amount) || 0).toLocaleString();
+    }
+
+    function getCompletenessScore() {
+      const { timelyLogging, receiptCoverage, paymentReconciliation } = state.evidence;
+      const score = timelyLogging * 0.35 + receiptCoverage * 0.35 + paymentReconciliation * 0.30;
+      return Math.min(100, Math.max(0, Math.round(score)));
+    }
+
+    function computeReadinessAndCashModel() {
+      const completeness = getCompletenessScore();
+      const hasActivity = state.totalRecordsCount > 0 || state.transactions.length > 0 || state.revenue > 0 || state.expenses > 0;
+      const daysDivisor = Math.max(1, Number(state.streakDays) || (hasActivity ? 1 : 1));
+
+      const totalFlow = Math.max(1, state.revenue + state.expenses);
+      const netFlow = state.revenue - state.expenses;
+      const marginRatio = Math.max(0, Math.min(1, (netFlow / totalFlow + 0.35) / 0.85));
+      const marginPts = hasActivity ? Math.round(marginRatio * 30) : 0;
+      const completenessPts = Math.round(completeness * 0.70);
+      const readinessScore = hasActivity ? Math.min(100, Math.max(0, completenessPts + marginPts)) : 0;
+
+      let tier = 'Not Started';
+      let tierTone = 'amber';
+      if (!hasActivity) {
+        tier = 'Initial Baseline';
+        tierTone = 'amber';
+      } else if (readinessScore >= 75) {
+        tier = 'Bank-Ready';
+        tierTone = 'green';
+      } else if (readinessScore >= 45) {
+        tier = 'Developing';
+        tierTone = 'amber';
+      } else {
+        tier = 'Early Evidence';
+        tierTone = 'amber';
+      }
+
+      const dailyRev = state.revenue / daysDivisor;
+      const dailyExp = state.expenses / daysDivisor;
+      const dailyNet = dailyRev - dailyExp;
+      const projectedNet30 = dailyNet * 30;
+      const conservative30 = projectedNet30 * 0.75;
+      const upside30 = projectedNet30 * 1.2;
+
+      const horizonLabel = !hasActivity
+        ? 'Awaiting Entry #1'
+        : (daysDivisor === 1 ? 'Day-1 Run-Rate (30d)' : `Rolling ${daysDivisor}d Run-Rate (30d)`);
+
+      const drivers = [];
+      if (!hasActivity) {
+        drivers.push('Log your first sale, purchase, expense, or loss/damage to activate live readiness & cash projections.');
+      } else {
+        if (state.evidence.receiptCoverage < 70) {
+          drivers.push('Attach receipt or transfer screenshots to raise proof coverage.');
+        }
+        if (state.evidence.paymentReconciliation < 75) {
+          drivers.push('Add payment references on unpaid or unlinked entries.');
+        }
+        if (netFlow < 0) {
+          drivers.push('Recorded expenses currently exceed revenue; review outflows and receivables.');
+        }
+        if (drivers.length === 0) {
+          drivers.push('Strong proof coverage, reconciled references, and healthy net cash flow.');
+        }
+      }
+
+      return {
+        hasActivity,
+        readinessScore,
+        tier,
+        tierTone,
+        dailyNet,
+        projectedNet30,
+        conservative30,
+        upside30,
+        horizonLabel,
+        drivers: drivers.slice(0, 3)
+      };
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      closeWorkspaceDropdown();
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('nav-btn--active');
+      });
+
+      const activeBtn = document.getElementById(`nav-${tab}`);
+      if (activeBtn) {
+        activeBtn.classList.add('nav-btn--active');
+      }
+
+      renderCurrentView();
+    }
+
+    function renderCurrentView() {
+      if (!state.hasCompletedOnboarding) return;
+      const container = document.getElementById('main-content');
+      if (!container) return;
+
+      if (state.activeTab === 'home') {
+        container.innerHTML = renderHomeScreen();
+      } else if (state.activeTab === 'records') {
+        container.innerHTML = renderRecordsScreen();
+      } else if (state.activeTab === 'profile') {
+        container.innerHTML = renderProfileScreen();
+        setTimeout(renderComparisonChart, 25);
+      }
+      refreshStorageBadges();
+    }
+
+    async function dismissGettingStarted() {
+      state.showGettingStarted = false;
+      renderCurrentView();
+      await saveAllState();
+    }
+
+    function renderHomeScreen() {
+      const score = getCompletenessScore();
+      const m = computeReadinessAndCashModel();
+      const openCredits = state.attention.openCreditBalances.length;
+      const recent = state.transactions.slice(0, 3);
+      const hasAnyRecord = state.totalRecordsCount > 0;
+      const hasAnyProof = state.transactions.some(t => t.hasReceipt || Boolean(t.receiptImage) || t.status === 'verified');
+      const isBusiness = state.activeMode === 'business';
+
+      return `
+        <div class="stack-lg animate-fade-in">
+          <section class="wallet-hero">
+            <div class="wallet-hero-top">
+              <span class="wallet-hero-label">Evidence Completeness</span>
+              <span class="wallet-hero-pill">${m.tier} • ${m.readinessScore}/100</span>
+            </div>
+
+            <div class="hero-balance-row">
+              <span class="hero-balance">${score}%</span>
+              <span class="hero-period">${state.reportingPeriod}</span>
+            </div>
+
+            <div class="hero-bar-track">
+              <div class="hero-bar-fill" style="width:${score}%"></div>
+            </div>
+
+            <div class="wallet-hero-footer">
+              <span>30d Net Outlook: <strong>${formatCompactMoney(m.projectedNet30)}</strong></span>
+              ${(!isBusiness && state.hasAccount && state.userWorkspace)
+                ? `<button type="button" onclick="switchWorkspaceMode('business')" class="hero-action-link">Switch to Business</button>`
+                : (!isBusiness
+                  ? `<button type="button" onclick="openOnboarding(3)" class="hero-action-link">Create Account</button>`
+                  : `<button type="button" onclick="openStatementPreview()" class="hero-action-link">Statement</button>`
+                )
+              }
+            </div>
+          </section>
+
+          <div class="quick-grid">
+            <button type="button" onclick="openRecordModal('sale')" class="quick-tile native-press">
+              <span class="quick-tile-icon quick-tile-icon--green">+₦</span>
+              <span class="quick-tile-label">Log Sale</span>
+            </button>
+            <button type="button" onclick="openRecordModal('purchase')" class="quick-tile native-press">
+              <span class="quick-tile-icon quick-tile-icon--blue">↓</span>
+              <span class="quick-tile-label">Purchase</span>
+            </button>
+            <button type="button" onclick="openRecordModal('expense')" class="quick-tile native-press">
+              <span class="quick-tile-icon quick-tile-icon--amber">↑</span>
+              <span class="quick-tile-label">Expense</span>
+            </button>
+            <button type="button" onclick="exportPngEvidenceCard()" class="quick-tile native-press">
+              <span class="quick-tile-icon quick-tile-icon--green">PNG</span>
+              <span class="quick-tile-label">Card</span>
+            </button>
+          </div>
+
+          ${state.showGettingStarted ? `
+            <section class="card card--getting-started stack-md">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+                <div>
+                  <span class="badge badge--green badge--upper">Getting Started</span>
+                  <h2 class="section-title" style="margin-top:5px;">Build your first financial evidence</h2>
+                </div>
+                <button type="button" onclick="dismissGettingStarted()" class="close-btn">Dismiss</button>
+              </div>
+
+              <div class="stack-sm">
+                <div class="checklist-row">
+                  <div class="checklist-left">
+                    <span class="check-circle check-circle--done">✓</span>
+                    <span class="line-done truncate">Create ${state.businessName} profile</span>
+                  </div>
+                </div>
+
+                <div class="checklist-row">
+                  <div class="checklist-left">
+                    <span class="check-circle ${hasAnyRecord ? 'check-circle--done' : 'check-circle--pending'}">
+                      ${hasAnyRecord ? '✓' : '2'}
+                    </span>
+                    <span class="${hasAnyRecord ? 'line-done' : 'attention-title truncate'}">Record a sale, purchase, expense, or loss</span>
+                  </div>
+                  ${!hasAnyRecord ? `<button type="button" onclick="openRecordModal('sale')" class="link-btn" style="flex-shrink:0;">+ Record</button>` : ''}
+                </div>
+
+                <div class="checklist-row">
+                  <div class="checklist-left">
+                    <span class="check-circle ${hasAnyProof ? 'check-circle--done' : 'check-circle--pending'}">
+                      ${hasAnyProof ? '✓' : '3'}
+                    </span>
+                    <span class="${hasAnyProof ? 'line-done' : 'attention-title truncate'}">Attach a receipt image or payment reference</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          ` : ''}
+
+          <section class="card stack-sm">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div>
+                <h2 class="section-title">30-Day Cash Projection</h2>
+                <p class="section-subtitle">${m.horizonLabel}</p>
+              </div>
+              <span class="badge badge--blue">${m.tier}</span>
+            </div>
+
+            <div class="grid-3">
+              <div class="stat-tile">
+                <span class="stat-tile-label">Conservative</span>
+                <span class="stat-tile-value">${formatCompactMoney(m.conservative30)}</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-tile-label">Expected Net</span>
+                <span class="stat-tile-value ${m.projectedNet30 >= 0 ? 'text-green' : 'text-amber'}">${formatCompactMoney(m.projectedNet30)}</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-tile-label">Upside</span>
+                <span class="stat-tile-value">${formatCompactMoney(m.upside30)}</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="stack-md">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0 2px;">
+              <h2 class="section-title">Your financial picture</h2>
+              <button type="button" onclick="openAddItemModal()" class="link-btn">+ Add Item</button>
+            </div>
+
+            <div class="grid-2">
+              <div class="metric-card">
+                <span class="metric-label">Recorded revenue</span>
+                <span class="metric-value">${formatCompactMoney(state.revenue)}</span>
+              </div>
+
+              <div class="metric-card">
+                <span class="metric-label">Recorded expenses</span>
+                <span class="metric-value">${formatCompactMoney(state.expenses)}</span>
+              </div>
+
+              <div class="metric-card">
+                <span class="metric-label">Outstanding receivables</span>
+                <span class="metric-value text-amber">${formatCompactMoney(state.receivables)}</span>
+              </div>
+
+              <div class="metric-card">
+                <span class="metric-label">Documented records</span>
+                <span class="metric-value">${state.totalRecordsCount}</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card stack-sm">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <h2 class="section-title">What needs attention</h2>
+              <span class="badge badge--amber">Evidence gaps</span>
+            </div>
+
+            ${(state.attention.missingRefsCount > 0 || state.attention.missingReceiptsCount > 0 || openCredits > 0) ? `
+              <div>
+                ${state.attention.missingRefsCount > 0 ? `
+                  <button type="button" onclick="openAttentionSheet('ref')" class="attention-item native-press">
+                    <div class="attention-left">
+                      <span class="attention-icon">!</span>
+                      <div>
+                        <p class="attention-title">${state.attention.missingRefsCount} ${state.attention.missingRefsCount === 1 ? 'record needs' : 'records need'} payment references</p>
+                        <p class="attention-sub">Add transfer or POS reference to strengthen proof.</p>
+                      </div>
+                    </div>
+                    <span class="chevron">›</span>
+                  </button>
+                ` : ''}
+
+                ${state.attention.missingReceiptsCount > 0 ? `
+                  <button type="button" onclick="openAttentionSheet('receipt')" class="attention-item native-press">
+                    <div class="attention-left">
+                      <span class="attention-icon">!</span>
+                      <div>
+                        <p class="attention-title">${state.attention.missingReceiptsCount} ${state.attention.missingReceiptsCount === 1 ? 'purchase is' : 'purchases are'} missing receipt proof</p>
+                        <p class="attention-sub">Attach a compressed photo or transfer screenshot.</p>
+                      </div>
+                    </div>
+                    <span class="chevron">›</span>
+                  </button>
+                ` : ''}
+
+                ${openCredits > 0 ? `
+                  <button type="button" onclick="openAttentionSheet('credit')" class="attention-item native-press">
+                    <div class="attention-left">
+                      <span class="attention-icon">₦</span>
+                      <div>
+                        <p class="attention-title">${openCredits} open customer ${openCredits === 1 ? 'balance' : 'balances'}</p>
+                        <p class="attention-sub">Receivables open: ${formatExactMoney(state.receivables)}</p>
+                      </div>
+                    </div>
+                    <span class="chevron">›</span>
+                  </button>
+                ` : ''}
+              </div>
+            ` : `
+              <div class="subcard" style="background-color:var(--green-soft);border-color:var(--green-border);display:flex;align-items:center;gap:10px;">
+                <span class="check-circle check-circle--done">✓</span>
+                <p class="body-copy" style="color:var(--text-primary);font-weight:500;">
+                  ${hasAnyRecord
+                    ? 'No unresolved proof gaps right now.'
+                    : 'No proof gaps yet. Tap + Record to log your first financial evidence.'
+                  }
+                </p>
+              </div>
+            `}
+          </section>
+
+          <section class="stack-md">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0 2px;">
+              <h2 class="section-title">Recent activity</h2>
+              <button type="button" onclick="switchTab('records')" class="link-btn">View all</button>
+            </div>
+
+            <div class="stack-sm">
+              ${recent.length > 0
+                ? recent.map(tx => renderRecordCard(tx, false)).join('')
+                : `
+                  <div class="card" style="text-align:center;">
+                    <p class="attention-title">No financial records captured yet</p>
+                    <p class="attention-sub" style="margin-bottom:8px;">Start by recording a sale, purchase, expense, or loss / damage.</p>
+                    <button type="button" onclick="openRecordModal('sale')" class="link-btn">+ Record</button>
+                  </div>
+                `
+              }
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderRecordCard(tx, allowVerify = true) {
+      let badge = '';
+      if (tx.status === 'verified') {
+        badge = `<span class="badge badge--green">Verified</span>`;
+      } else if (tx.status === 'loss') {
+        badge = `<span class="badge badge--amber">Loss / Damage</span>`;
+      } else {
+        badge = `<span class="badge badge--amber">Needs Evidence</span>`;
+      }
+
+      const amtColor = tx.type === 'SALE' ? 'var(--accent-green)' : 'var(--text-primary)';
+      const sign = tx.type === 'SALE' ? '+' : '-';
+      const hasProof = Boolean(tx.receiptImage || tx.hasReceipt);
+
+      return `
+        <div class="card card--compact">
+          <div class="tx-top">
+            <div style="min-width:0;">
+              <div class="tx-meta">
+                ${badge}
+                <span class="tx-time">${tx.timestamp}</span>
+              </div>
+              <p class="tx-title truncate">${tx.title}</p>
+              <p class="tx-note">${tx.note || (tx.paymentRef ? 'Ref: ' + tx.paymentRef : 'Awaiting reference or receipt')}</p>
+            </div>
+            <div class="tx-amount-col">
+              <span class="tx-amount" style="color:${amtColor};">${sign}${formatExactMoney(tx.amount)}</span>
+              <span class="tx-pay-status">${tx.paymentStatus}</span>
+            </div>
+          </div>
+
+          <div class="tx-footer">
+            <div class="truncate">
+              ${tx.paymentRef
+                ? `<span class="ref-code">${tx.paymentRef}</span>`
+                : '<span class="ref-missing">No payment ref</span>'
+              }
+            </div>
+
+            <div class="tx-actions">
+              ${hasProof ? `
+                <button type="button" onclick="openEvidenceLightbox('${tx.id}')" class="btn-proof native-press">
+                  ${tx.receiptImage ? `<img src="${tx.receiptImage}" alt="" class="btn-proof-thumb" />` : ''}
+                  <span>Proof${tx.receiptSizeKb ? ' (' + tx.receiptSizeKb + 'KB)' : ''}</span>
+                </button>
+              ` : ''}
+
+              ${(allowVerify && tx.status === 'needs_evidence') ? `
+                <button type="button" onclick="openVerifyModal('${tx.id}')" class="btn-verify native-press">
+                  Verify
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setRecordsFilter(filterKey) {
+      state.recordsFilter = filterKey;
+      renderCurrentView();
+    }
+
+    function setRecordsSearch(val) {
+      state.recordsSearch = val || '';
+      renderCurrentView();
+    }
+
+    function renderRecordsScreen() {
+      const filters = [
+        { id: 'all', label: 'All' },
+        { id: 'verified', label: 'Verified' },
+        { id: 'needs_evidence', label: 'Needs Evidence' },
+        { id: 'loss', label: 'Loss / Damage' }
+      ];
+
+      const q = state.recordsSearch.trim().toLowerCase();
+      const rows = state.transactions.filter(tx => {
+        const matchStatus = state.recordsFilter === 'all' || tx.status === state.recordsFilter;
+        const matchQuery = !q ||
+          tx.title.toLowerCase().includes(q) ||
+          (tx.paymentRef && tx.paymentRef.toLowerCase().includes(q)) ||
+          (tx.note && tx.note.toLowerCase().includes(q));
+        return matchStatus && matchQuery;
+      });
+
+      return `
+        <div class="stack-md animate-fade-in">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div>
+              <h1 class="page-heading">Records &amp; Evidence</h1>
+              <p class="section-subtitle">Search, filter, and attach verification proof</p>
+            </div>
+            <span class="section-subtitle" style="font-weight:600;">${rows.length} shown</span>
+          </div>
+
+          <div class="grid-3">
+            <div class="stat-tile">
+              <span class="stat-tile-label">All Entries</span>
+              <span class="stat-tile-value">${state.transactions.length}</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-tile-label">Verified</span>
+              <span class="stat-tile-value text-green">${state.transactions.filter(t => t.status === 'verified').length}</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-tile-label">Needs Proof</span>
+              <span class="stat-tile-value text-amber">${state.transactions.filter(t => t.status === 'needs_evidence').length}</span>
+            </div>
+          </div>
+
+          <input
+            type="text"
+            value="${state.recordsSearch}"
+            oninput="setRecordsSearch(this.value)"
+            placeholder="Search records, payment references, or notes..."
+            class="search-input"
+          />
+
+          <div class="filter-strip">
+            ${filters.map(f => {
+              const active = state.recordsFilter === f.id;
+              return `
+                <button type="button" onclick="setRecordsFilter('${f.id}')" class="filter-pill native-press ${active ? 'filter-pill--active' : ''}">
+                  ${f.label}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="stack-sm">
+            ${rows.length > 0
+              ? rows.map(tx => renderRecordCard(tx, true)).join('')
+              : `
+                <div class="card" style="text-align:center;padding:24px;">
+                  <p class="attention-title">No matching records</p>
+                  <p class="attention-sub">Try another search or filter, or tap + Record to add an entry.</p>
+                </div>
+              `
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProfileScreen() {
+      const score = getCompletenessScore();
+      const verifiedCount = state.transactions.filter(t => t.status === 'verified').length;
+      const netCash = state.revenue - state.expenses;
+      const isBusiness = state.activeMode === 'business';
+
+      const breakdown = [
+        { label: 'Timely Daily Logging', val: state.evidence.timelyLogging },
+        { label: 'Receipt & Proof Coverage', val: state.evidence.receiptCoverage },
+        { label: 'Payment Reference Reconciliation', val: state.evidence.paymentReconciliation }
+      ];
+
+      return `
+        <div class="stack-lg animate-fade-in">
+          <section class="card stack-md">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+              <div style="min-width:0;">
+                <div class="tx-meta">
+                  <span class="badge ${isBusiness ? 'badge--green' : 'badge--amber'}">
+                    ${isBusiness ? 'Your Business Profile' : 'Demo Mode Profile'}
+                  </span>
+                  <span class="tx-time">${state.businessCategory}</span>
+                </div>
+                <h1 class="page-heading truncate">${state.businessName}</h1>
+                <p class="section-subtitle">${state.ownerName} • ${state.businessLocation}</p>
+              </div>
+              <button type="button" onclick="openEditProfileModal()" class="btn-secondary native-press" style="width:auto;padding:7px 12px;flex-shrink:0;">
+                Edit
+              </button>
+            </div>
+
+            <div class="grid-3">
+              <div class="stat-tile">
+                <span class="stat-tile-label">Completeness</span>
+                <span class="stat-tile-value text-green">${score}%</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-tile-label">Net Flow</span>
+                <span class="stat-tile-value">${formatCompactMoney(netCash)}</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-tile-label">Verified</span>
+                <span class="stat-tile-value">${verifiedCount} items</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card stack-md">
+            <div>
+              <h2 class="section-title">Export Financial Evidence</h2>
+              <p class="section-subtitle">Download a PNG Visual Evidence Card or open a printable Operational Statement.</p>
+            </div>
+
+            <div class="grid-2">
+              <button type="button" onclick="exportPngEvidenceCard()" class="btn-primary native-press" style="padding:11px 12px;">
+                <span>PNG Card</span>
+              </button>
+
+              <button type="button" onclick="openStatementPreview()" class="btn-secondary native-press" style="padding:11px 12px;">
+                <span>Statement</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="card stack-md">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div>
+                <h2 class="section-title">Revenue vs. Expenses</h2>
+                <p class="section-subtitle">6-month trend (${state.currencySymbol}M)</p>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-swatch legend-swatch--green"></span>Rev</span>
+                <span class="legend-item"><span class="legend-swatch legend-swatch--amber"></span>Exp</span>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="evidence-chart-canvas" class="chart-canvas"></canvas>
+            </div>
+          </section>
+
+          <section class="card stack-md">
+            <h2 class="section-title">Documentation Completeness Breakdown</h2>
+            ${breakdown.map(item => `
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;margin-bottom:5px;">
+                  <span>${item.label}</span>
+                  <strong style="font-weight:700;">${item.val}%</strong>
+                </div>
+                <div class="progress-track progress-track--thin">
+                  <div class="progress-fill ${item.val >= 70 ? '' : 'progress-fill--amber'}" style="width:${item.val}%"></div>
+                </div>
+              </div>
+            `).join('')}
+            <p class="disclaimer-text">
+              Illustrative completeness indicator, not a credit score or lender assessment.
+            </p>
+          </section>
+
+          <section class="card stack-sm">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <h2 class="badge badge--upper text-muted" style="padding:0;">Cost Items &amp; Workspace Setup</h2>
+              <span class="tx-time">${state.items.length} items</span>
+            </div>
+            <div class="grid-2">
+              <button type="button" onclick="openAddItemModal()" class="btn-secondary native-press">+ Add Item</button>
+              <button type="button" onclick="openOnboarding(2)" class="btn-secondary native-press">Onboarding Flow</button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderComparisonChart() {
+      const canvas = document.getElementById('evidence-chart-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(260, rect.width) * dpr;
+      canvas.height = Math.max(150, rect.height) * dpr;
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = rect.height;
+      const dark = isDarkActive();
+      const gridColor = dark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(15, 23, 42, 0.08)';
+      const textColor = dark ? '#94A3B8' : '#64748B';
+
+      const series = state.monthlyHistory;
+      const maxVal = Math.max(1, ...series.map(d => Math.max(d.rev, d.exp))) * 1.15;
+
+      const padL = 28;
+      const padR = 10;
+      const padT = 12;
+      const padB = 24;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 3; i++) {
+        const y = padT + (plotH / 3) * i;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(w - padR, y);
+        ctx.stroke();
+
+        const tick = (maxVal - (maxVal / 3) * i).toFixed(1);
+        ctx.fillStyle = textColor;
+        ctx.font = '10px Inter, sans-serif';
+        ctx.fillText(tick, 2, y + 3);
+      }
+
+      const slotW = plotW / series.length;
+      const barW = Math.min(13, slotW * 0.28);
+
+      series.forEach((pt, idx) => {
+        const cx = padL + idx * slotW + slotW / 2;
+
+        const revH = (pt.rev / maxVal) * plotH;
+        ctx.fillStyle = '#10B981';
+        ctx.beginPath();
+        ctx.roundRect(cx - barW - 1.5, padT + plotH - revH, barW, Math.max(2, revH), [4, 4, 0, 0]);
+        ctx.fill();
+
+        const expH = (pt.exp / maxVal) * plotH;
+        ctx.fillStyle = '#F59E0B';
+        ctx.beginPath();
+        ctx.roundRect(cx + 1.5, padT + plotH - expH, barW, Math.max(2, expH), [4, 4, 0, 0]);
+        ctx.fill();
+
+        ctx.fillStyle = textColor;
+        ctx.font = '10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(pt.month, cx, h - 7);
+        ctx.textAlign = 'left';
+      });
+    }
+
+    function openAddItemModal() {
+      document.getElementById('modal-content').innerHTML = `
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title">Add Item</h2>
+            <p class="section-subtitle">Tracks cost basis quietly behind sales, purchases &amp; losses</p>
+          </div>
+          <button type="button" onclick="closeModal()" class="close-btn">Close</button>
+        </div>
+
+        <form onsubmit="submitNewItem(event)" class="stack-md">
+          <div>
+            <label class="form-label" for="item-name">Item Name *</label>
+            <input id="item-name" type="text" required value="" class="form-input" />
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="form-label" for="item-code">Item Code</label>
+              <input id="item-code" type="text" value="" class="form-input" />
+            </div>
+            <div>
+              <label class="form-label" for="item-unit">Unit</label>
+              <input id="item-unit" type="text" value="" class="form-input" />
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div>
+              <label class="form-label" for="item-qty">Quantity</label>
+              <input id="item-qty" type="number" min="0" value="" class="form-input" />
+            </div>
+            <div>
+              <label class="form-label" for="item-cost">Unit Cost (${state.currencySymbol})</label>
+              <input id="item-cost" type="number" min="0" value="" class="form-input" />
+            </div>
+            <div>
+              <label class="form-label" for="item-price">Sale Price (${state.currencySymbol})</label>
+              <input id="item-price" type="number" min="0" value="" class="form-input" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary native-press">Save Item</button>
+        </form>
+      `;
+      openModal();
+    }
+
+    async function submitNewItem(event) {
+      event.preventDefault();
+      const name = document.getElementById('item-name').value.trim();
+      const code = document.getElementById('item-code').value.trim();
+      const unit = document.getElementById('item-unit').value.trim() || 'units';
+      const qty = Math.max(0, Number(document.getElementById('item-qty').value) || 0);
+      const wac = Math.max(0, Number(document.getElementById('item-cost').value) || 0);
+      const sellPrice = Math.max(0, Number(document.getElementById('item-price').value) || wac);
+
+      if (!name) {
+        showToast('Enter an item name.', 'amber');
+        return;
+      }
+
+      state.items.unshift({
+        id: 'item-' + Date.now(),
+        code,
+        name,
+        unit,
+        qty,
+        wac,
+        sellPrice
+      });
+
+      closeModal();
+      renderCurrentView();
+      await saveAllState();
+      showToast(`Added "${name}"`, 'green');
+    }
+
+    function openRecordModal(defaultKind = 'sale') {
+      state.pendingProof = { dataUrl: null, sizeKb: 0 };
+      renderRecordForm(defaultKind);
+      openModal();
+    }
+
+    function renderRecordForm(kind) {
+      const hasItems = state.items.length > 0;
+      const itemOptions = hasItems
+        ? state.items.map(it => `<option value="${it.id}">${it.name} (${it.qty} ${it.unit})</option>`).join('')
+        : `<option value="">No items added yet — tap + Add Item</option>`;
+
+      const tabs = [
+        { id: 'sale', label: 'Sale' },
+        { id: 'purchase', label: 'Purchase' },
+        { id: 'expense', label: 'Expense' },
+        { id: 'loss', label: 'Loss / Damage' }
+      ];
+
+      let fields = '';
+      if (kind === 'sale') {
+        fields = `
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+              <label class="form-label" for="rec-item" style="margin:0;">Item / Activity</label>
+              <button type="button" onclick="openAddItemModal()" class="link-btn">+ Add Item</button>
+            </div>
+            <select id="rec-item" onchange="autofillSaleAmount()" class="form-select">
+              ${itemOptions}
+            </select>
+            ${!hasItems ? `<input id="rec-title" type="text" placeholder="Describe sale activity..." class="form-input" style="margin-top:8px;" />` : ''}
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="form-label" for="rec-qty">Quantity</label>
+              <input id="rec-qty" type="number" min="1" value="" oninput="autofillSaleAmount()" class="form-input" />
+            </div>
+            <div>
+              <label class="form-label" for="rec-amount">Amount (${state.currencySymbol})</label>
+              <input id="rec-amount" type="number" min="1" value="" class="form-input" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="form-label" for="rec-pay-status">Settlement</label>
+              <select id="rec-pay-status" class="form-select">
+                <option value="Paid">Paid</option>
+                <option value="Credit">On Credit</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="rec-ref">Payment Ref / Counterparty</label>
+              <input id="rec-ref" type="text" value="" class="form-input" />
+            </div>
+          </div>
+        `;
+      } else if (kind === 'purchase') {
+        fields = `
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+              <label class="form-label" for="rec-item" style="margin:0;">Restocked Item (WAC Updates)</label>
+              <button type="button" onclick="openAddItemModal()" class="link-btn">+ Add Item</button>
+            </div>
+            <select id="rec-item" class="form-select">
+              ${itemOptions}
+            </select>
+            ${!hasItems ? `<input id="rec-title" type="text" placeholder="Describe purchase..." class="form-input" style="margin-top:8px;" />` : ''}
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="form-label" for="rec-qty">Quantity</label>
+              <input id="rec-qty" type="number" min="1" value="" class="form-input" />
+            </div>
+            <div>
+              <label class="form-label" for="rec-amount">Total Cost (${state.currencySymbol})</label>
+              <input id="rec-amount" type="number" min="1" value="" class="form-input" />
+            </div>
+          </div>
+          <div>
+            <label class="form-label" for="rec-ref">Supplier / Payment Reference</label>
+            <input id="rec-ref" type="text" value="" class="form-input" />
+          </div>
+        `;
+      } else if (kind === 'expense') {
+        fields = `
+          <div class="grid-2">
+            <div>
+              <label class="form-label" for="rec-exp-cat">Expense Category</label>
+              <select id="rec-exp-cat" class="form-select">
+                <option value="Fuel & Power">Fuel &amp; Power</option>
+                <option value="Rent & Rates">Rent &amp; Rates</option>
+                <option value="Transport & Logistics">Transport &amp; Logistics</option>
+                <option value="Packaging & Supplies">Packaging &amp; Supplies</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="rec-amount">Amount (${state.currencySymbol})</label>
+              <input id="rec-amount" type="number" min="1" value="" class="form-input" />
+            </div>
+          </div>
+          <div>
+            <label class="form-label" for="rec-ref">Payment Reference</label>
+            <input id="rec-ref" type="text" value="" class="form-input" />
+          </div>
+        `;
+      } else {
+        fields = `
+          <div>
+            <label class="form-label" for="rec-item">Affected Item</label>
+            <select id="rec-item" class="form-select">
+              ${itemOptions}
+            </select>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="form-label" for="rec-qty">Quantity Lost / Damaged</label>
+              <input id="rec-qty" type="number" min="1" value="" class="form-input" />
+            </div>
+            <div>
+              <label class="form-label" for="rec-loss-reason">Loss / Damage Reason</label>
+              <select id="rec-loss-reason" class="form-select">
+                <option value="Damaged goods">Damaged goods</option>
+                <option value="Spoilage / Expired">Spoilage / Expired</option>
+                <option value="Count variance">Count variance</option>
+              </select>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('modal-content').innerHTML = `
+        <div class="modal-header">
+          <h2 class="modal-title">Record Activity</h2>
+          <button type="button" onclick="closeModal()" class="close-btn">Close</button>
+        </div>
+
+        <div class="kind-tabs">
+          ${tabs.map(t => `
+            <button type="button" onclick="renderRecordForm('${t.id}')" class="kind-tab ${kind === t.id ? 'kind-tab--active' : ''}">
+              ${t.label}
+            </button>
+          `).join('')}
+        </div>
+
+        <form onsubmit="submitRecord(event, '${kind}')" class="stack-md">
+          ${fields}
+
+          <div class="subcard stack-sm">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <label class="form-label" for="proof-file-input" style="margin:0;color:var(--text-primary);">Receipt / Transfer Image (Optional)</label>
+              <span class="tx-time">Auto-compressed JPEG</span>
+            </div>
+            <input id="proof-file-input" type="file" accept="image/*" onchange="handleReceiptUpload(event)" style="font-size:11px;color:var(--text-muted);" />
+
+            <div id="proof-preview-box" class="proof-preview-row hidden">
+              <div class="proof-preview-left">
+                <img id="proof-preview-img" src="" alt="Proof preview" class="proof-thumb" />
+                <span id="proof-preview-meta" class="tx-time truncate"></span>
+              </div>
+              <button type="button" onclick="clearPendingProof()" class="link-btn text-amber" style="flex-shrink:0;">Remove</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary native-press">Save Evidence Record</button>
+        </form>
+      `;
+    }
+
+    function autofillSaleAmount() {
+      const sel = document.getElementById('rec-item');
+      const qtyEl = document.getElementById('rec-qty');
+      const amtEl = document.getElementById('rec-amount');
+      if (!sel || !qtyEl || !amtEl) return;
+      const found = state.items.find(i => i.id === sel.value);
+      const qty = Math.max(1, Number(qtyEl.value) || 1);
+      if (found && found.sellPrice > 0) {
+        amtEl.value = found.sellPrice * qty;
+      }
+    }
+
+    async function submitRecord(event, kind) {
+      event.preventDefault();
+      const hasProofImg = Boolean(state.pendingProof.dataUrl);
+      const refVal = (document.getElementById('rec-ref')?.value || '').trim();
+      const verified = hasProofImg && Boolean(refVal);
+      const status = kind === 'loss' ? 'loss' : (verified ? 'verified' : 'needs_evidence');
+
+      if (state.totalRecordsCount === 0) {
+        state.streakDays = Math.max(1, state.streakDays);
+      }
+      state.totalRecordsCount += 1;
+
+      let record = null;
+
+      if (kind === 'sale') {
+        const item = state.items.find(i => i.id === document.getElementById('rec-item').value);
+        const customTitle = (document.getElementById('rec-title')?.value || '').trim();
+        const qty = Math.max(1, Number(document.getElementById('rec-qty').value) || 1);
+        const amount = Math.max(1, Number(document.getElementById('rec-amount').value) || 1);
+        const payStatus = document.getElementById('rec-pay-status').value;
+
+        if (item) {
+          item.qty = Math.max(0, item.qty - qty);
+        }
+
+        state.revenue += amount;
+        if (payStatus === 'Credit') {
+          state.receivables += amount;
+          state.attention.openCreditBalances.push({
+            id: 'CR-' + Date.now().toString().slice(-4),
+            customer: refVal || 'Credit Counterparty',
+            amount,
+            daysOpen: 1
+          });
+        }
+        if (!refVal) state.attention.missingRefsCount += 1;
+        if (!hasProofImg) state.attention.missingReceiptsCount += 1;
+
+        const label = item ? `${qty}x ${item.name}` : (customTitle || `${qty}x Sale Item`);
+        record = {
+          id: 'TX-' + Date.now().toString().slice(-5),
+          type: 'SALE',
+          title: `Sale: ${label}`,
+          amount,
+          status,
+          paymentStatus: payStatus,
+          paymentRef: refVal,
+          hasReceipt: hasProofImg,
+          receiptImage: state.pendingProof.dataUrl,
+          receiptSizeKb: state.pendingProof.sizeKb || null,
+          timestamp: 'Just now',
+          note: hasProofImg ? 'Receipt image attached' : 'No receipt image attached'
+        };
+      } else if (kind === 'purchase') {
+        const item = state.items.find(i => i.id === document.getElementById('rec-item').value);
+        const customTitle = (document.getElementById('rec-title')?.value || '').trim();
+        const qty = Math.max(1, Number(document.getElementById('rec-qty').value) || 1);
+        const amount = Math.max(1, Number(document.getElementById('rec-amount').value) || 1);
+
+        if (item) {
+          const prevValue = item.qty * item.wac;
+          const nextQty = item.qty + qty;
+          item.wac = Math.round((prevValue + amount) / Math.max(1, nextQty));
+          item.qty = nextQty;
+        }
+
+        state.expenses += amount;
+        if (!refVal) state.attention.missingRefsCount += 1;
+        if (!hasProofImg) state.attention.missingReceiptsCount += 1;
+
+        const label = item ? `${qty}x ${item.name}` : (customTitle || `${qty}x Purchase Item`);
+        record = {
+          id: 'TX-' + Date.now().toString().slice(-5),
+          type: 'PURCHASE',
+          title: `Purchase: ${label}`,
+          amount,
+          status,
+          paymentStatus: 'Paid',
+          paymentRef: refVal,
+          hasReceipt: hasProofImg,
+          receiptImage: state.pendingProof.dataUrl,
+          receiptSizeKb: state.pendingProof.sizeKb || null,
+          timestamp: 'Just now',
+          note: item ? `WAC updated: ${formatExactMoney(item.wac)}` : 'Purchase logged'
+        };
+      } else if (kind === 'expense') {
+        const cat = document.getElementById('rec-exp-cat').value;
+        const amount = Math.max(1, Number(document.getElementById('rec-amount').value) || 1);
+
+        state.expenses += amount;
+        if (!refVal) state.attention.missingRefsCount += 1;
+        if (!hasProofImg) state.attention.missingReceiptsCount += 1;
+
+        record = {
+          id: 'TX-' + Date.now().toString().slice(-5),
+          type: 'EXPENSE',
+          title: `Expense: ${cat}`,
+          amount,
+          status,
+          paymentStatus: 'Paid',
+          paymentRef: refVal,
+          hasReceipt: hasProofImg,
+          receiptImage: state.pendingProof.dataUrl,
+          receiptSizeKb: state.pendingProof.sizeKb || null,
+          timestamp: 'Just now',
+          note: hasProofImg ? 'Expense proof attached' : 'Receipt proof missing'
+        };
+      } else {
+        const item = state.items.find(i => i.id === document.getElementById('rec-item').value);
+        const qty = Math.max(1, Number(document.getElementById('rec-qty').value) || 1);
+        const reason = document.getElementById('rec-loss-reason').value;
+        const lossVal = (item ? item.wac : 2000) * qty;
+
+        if (item) {
+          item.qty = Math.max(0, item.qty - qty);
+        }
+        state.expenses += lossVal;
+
+        record = {
+          id: 'TX-' + Date.now().toString().slice(-5),
+          type: 'LOSS',
+          title: `Loss / Damage: ${qty}x ${item ? item.name : 'Item'} (${reason})`,
+          amount: lossVal,
+          status: 'loss',
+          paymentStatus: 'Adjusted',
+          paymentRef: refVal || 'LOSS-LOG',
+          hasReceipt: hasProofImg,
+          receiptImage: state.pendingProof.dataUrl,
+          receiptSizeKb: state.pendingProof.sizeKb || null,
+          timestamp: 'Just now',
+          note: `Recorded at weighted-avg cost (${reason})`
+        };
+      }
+
+      if (record) {
+        state.transactions.unshift(record);
+      }
+
+      const txTotal = Math.max(1, state.transactions.length);
+      const refCount = state.transactions.filter(t => Boolean(t.paymentRef)).length;
+      const proofCount = state.transactions.filter(t => t.hasReceipt || Boolean(t.receiptImage)).length;
+
+      if (state.activeMode === 'business') {
+        state.evidence.timelyLogging = Math.min(100, Math.round((state.totalRecordsCount / 5) * 100));
+        state.evidence.receiptCoverage = Math.min(100, Math.round((proofCount / txTotal) * 100));
+        state.evidence.paymentReconciliation = Math.min(100, Math.round((refCount / txTotal) * 100));
+      } else {
+        state.evidence.timelyLogging = Math.min(100, state.evidence.timelyLogging + 2);
+        if (hasProofImg) state.evidence.receiptCoverage = Math.min(100, state.evidence.receiptCoverage + 4);
+        if (refVal) state.evidence.paymentReconciliation = Math.min(100, state.evidence.paymentReconciliation + 3);
+      }
+
+      state.pendingProof = { dataUrl: null, sizeKb: 0 };
+      closeModal();
+      renderCurrentView();
+      await saveAllState();
+      showToast(`Saved record • ${getCompletenessScore()}% completeness`, 'green');
+    }
+
+    function openVerifyModal(txId) {
+      const tx = state.transactions.find(t => t.id === txId);
+      if (!tx) return;
+      state.pendingProof = { dataUrl: tx.receiptImage || null, sizeKb: tx.receiptSizeKb || 0 };
+
+      document.getElementById('modal-content').innerHTML = `
+        <div class="modal-header">
+          <h2 class="modal-title">Verify Record Evidence</h2>
+          <button type="button" onclick="closeModal()" class="close-btn">Close</button>
+        </div>
+
+        <div class="subcard" style="margin-bottom:14px;">
+          <p class="attention-title">${tx.title}</p>
+          <p class="attention-sub">${formatExactMoney(tx.amount)} • ${tx.timestamp}</p>
+        </div>
+
+        <form onsubmit="submitVerifyRecord(event, '${tx.id}')" class="stack-md">
+          <div>
+            <label class="form-label" for="verify-ref-input">Payment / Transfer Reference</label>
+            <input id="verify-ref-input" type="text" value="${tx.paymentRef || ''}" placeholder="e.g. NIP/MON/882104" class="form-input" />
+          </div>
+
+          <div class="subcard stack-sm">
+            <label class="form-label" for="proof-file-input" style="margin:0;color:var(--text-primary);">Attach Receipt / Proof Image</label>
+            <input id="proof-file-input" type="file" accept="image/*" onchange="handleReceiptUpload(event)" style="font-size:11px;color:var(--text-muted);" />
+
+            <div id="proof-preview-box" class="proof-preview-row ${tx.receiptImage ? '' : 'hidden'}">
+              <div class="proof-preview-left">
+                <img id="proof-preview-img" src="${tx.receiptImage || ''}" alt="Proof" class="proof-thumb" />
+                <span id="proof-preview-meta" class="tx-time truncate">${tx.receiptSizeKb ? 'Compressed JPEG • ' + tx.receiptSizeKb + ' KB' : 'Proof ready'}</span>
+              </div>
+              <button type="button" onclick="clearPendingProof()" class="link-btn text-amber" style="flex-shrink:0;">Remove</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary native-press">Mark as Verified</button>
+        </form>
+      `;
+      openModal();
+    }
+
+    async function submitVerifyRecord(event, txId) {
+      event.preventDefault();
+      const tx = state.transactions.find(t => t.id === txId);
+      if (!tx) return;
+
+      const refVal = document.getElementById('verify-ref-input').value.trim();
+      const hasProof = Boolean(state.pendingProof.dataUrl || tx.hasReceipt);
+
+      if (!refVal && !hasProof) {
+        showToast('Enter a payment reference or attach a proof image.', 'amber');
+        return;
+      }
+
+      if (refVal && !tx.paymentRef && state.attention.missingRefsCount > 0) {
+        state.attention.missingRefsCount -= 1;
+      }
+      if (hasProof && !tx.hasReceipt && state.attention.missingReceiptsCount > 0) {
+        state.attention.missingReceiptsCount -= 1;
+      }
+
+      tx.paymentRef = refVal || tx.paymentRef || 'VERIFIED-REF';
+      tx.hasReceipt = hasProof;
+      if (state.pendingProof.dataUrl) {
+        tx.receiptImage = state.pendingProof.dataUrl;
+        tx.receiptSizeKb = state.pendingProof.sizeKb;
+      }
+      tx.status = 'verified';
+      tx.note = 'Evidence verified & attached';
+
+      state.evidence.receiptCoverage = Math.min(100, state.evidence.receiptCoverage + 5);
+      state.evidence.paymentReconciliation = Math.min(100, state.evidence.paymentReconciliation + 5);
+
+      state.pendingProof = { dataUrl: null, sizeKb: 0 };
+      closeModal();
+      renderCurrentView();
+      await saveAllState();
+      showToast(`Verified ${tx.id} • ${getCompletenessScore()}% completeness`, 'green');
+    }
+
+    function openAttentionSheet(mode) {
+      if (mode === 'credit') {
+        document.getElementById('modal-content').innerHTML = `
+          <div class="modal-header">
+            <h2 class="modal-title">Open Customer Balances</h2>
+            <button type="button" onclick="closeModal()" class="close-btn">Close</button>
+          </div>
+          <div class="stack-sm">
+            ${state.attention.openCreditBalances.map(c => `
+              <div class="subcard" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div>
+                  <p class="attention-title">${c.customer}</p>
+                  <p class="attention-sub">${formatExactMoney(c.amount)} • Open ${c.daysOpen}d</p>
+                </div>
+                <button type="button" onclick="settleReceivable('${c.id}')" class="btn-verify native-press">Mark Paid</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        openModal();
+        return;
+      }
+
+      const items = state.transactions.filter(t => t.status === 'needs_evidence');
+      document.getElementById('modal-content').innerHTML = `
+        <div class="modal-header">
+          <h2 class="modal-title">${mode === 'ref' ? 'Records Needing Payment Ref' : 'Purchases Missing Receipt Proof'}</h2>
+          <button type="button" onclick="closeModal()" class="close-btn">Close</button>
+        </div>
+        <div class="stack-sm">
+          ${items.length > 0 ? items.map(tx => `
+            <div class="subcard" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div style="min-width:0;">
+                <p class="attention-title truncate">${tx.title}</p>
+                <p class="attention-sub">${formatExactMoney(tx.amount)} • ${tx.timestamp}</p>
+              </div>
+              <button type="button" onclick="openVerifyModal('${tx.id}')" class="btn-verify native-press" style="flex-shrink:0;">Verify</button>
+            </div>
+          `).join('') : `<p class="attention-sub">All pending records have been reviewed.</p>`}
+        </div>
+      `;
+      openModal();
+    }
+
+    async function settleReceivable(creditId) {
+      const idx = state.attention.openCreditBalances.findIndex(c => c.id === creditId);
+      if (idx === -1) return;
+      const entry = state.attention.openCreditBalances.splice(idx, 1)[0];
+      state.receivables = Math.max(0, state.receivables - entry.amount);
+      state.evidence.paymentReconciliation = Math.min(100, state.evidence.paymentReconciliation + 4);
+
+      state.transactions.unshift({
+        id: 'TX-' + Date.now().toString().slice(-5),
+        type: 'SALE',
+        title: `Settlement Received: ${entry.customer}`,
+        amount: entry.amount,
+        status: 'verified',
+        paymentStatus: 'Paid',
+        paymentRef: 'CLR-' + Date.now().toString().slice(-4),
+        hasReceipt: false,
+        receiptImage: null,
+        timestamp: 'Just now',
+        note: 'Reconciled open balance'
+      });
+
+      closeModal();
+      renderCurrentView();
+      await saveAllState();
+      showToast(`Settled ${formatExactMoney(entry.amount)}`, 'green');
+    }
+
+    function openEditProfileModal() {
+      document.getElementById('modal-content').innerHTML = `
+        <div class="modal-header">
+          <h2 class="modal-title">Edit Business Details</h2>
+          <button type="button" onclick="closeModal()" class="close-btn">Close</button>
+        </div>
+        <form onsubmit="saveProfileEdit(event)" class="stack-md">
+          <div>
+            <label class="form-label" for="edit-owner">Owner Name</label>
+            <input id="edit-owner" type="text" required value="${state.ownerName}" class="form-input" />
+          </div>
+          <div>
+            <label class="form-label" for="edit-biz">Business Name</label>
+            <input id="edit-biz" type="text" required value="${state.businessName}" class="form-input" />
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="form-label" for="edit-cat">Sector</label>
+              <input id="edit-cat" type="text" value="${state.businessCategory}" class="form-input" />
+            </div>
+            <div>
+              <label class="form-label" for="edit-loc">City / State</label>
+              <input id="edit-loc" type="text" value="${state.businessLocation}" class="form-input" />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary native-press">Save Changes</button>
+        </form>
+      `;
+      openModal();
+    }
+
+    async function saveProfileEdit(event) {
+      event.preventDefault();
+      state.ownerName = document.getElementById('edit-owner').value.trim() || state.ownerName;
+      state.businessName = document.getElementById('edit-biz').value.trim() || state.businessName;
+      state.businessCategory = document.getElementById('edit-cat').value.trim() || state.businessCategory;
+      state.businessLocation = document.getElementById('edit-loc').value.trim() || state.businessLocation;
+      syncHeaderUI();
+      closeModal();
+      renderCurrentView();
+      await saveAllState();
+      showToast('Business details updated', 'green');
+    }
+
+    function exportPngEvidenceCard() {
+      try {
+        const score = getCompletenessScore();
+        const verifiedCount = state.transactions.filter(t => t.status === 'verified').length;
+        const netCash = state.revenue - state.expenses;
+
+        const c = document.createElement('canvas');
+        c.width = 1080;
+        c.height = 1350;
+        const ctx = c.getContext('2d');
+
+        ctx.fillStyle = '#090D16';
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        ctx.fillStyle = '#10B981';
+        ctx.fillRect(0, 0, c.width, 14);
+
+        ctx.fillStyle = '#10B981';
+        ctx.font = 'bold 32px Inter, sans-serif';
+        ctx.fillText('TALLYO • VISUAL EVIDENCE CARD', 72, 90);
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '22px Inter, sans-serif';
+        ctx.fillText(`${state.businessCategory} • ${state.businessLocation}`, 72, 132);
+
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = 'bold 46px Inter, sans-serif';
+        ctx.fillText(state.businessName.slice(0, 32), 72, 204);
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '21px Inter, sans-serif';
+        ctx.fillText(`Owner: ${state.ownerName} • Period: ${state.reportingPeriod}`, 72, 248);
+
+        ctx.fillStyle = '#111827';
+        ctx.beginPath();
+        ctx.roundRect(72, 290, 936, 216, 26);
+        ctx.fill();
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '600 21px Inter, sans-serif';
+        ctx.fillText('DOCUMENTATION COMPLETENESS', 110, 344);
+
+        ctx.fillStyle = '#10B981';
+        ctx.font = 'bold 76px Inter, sans-serif';
+        ctx.fillText(`${score}%`, 110, 436);
+
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '22px Inter, sans-serif';
+        ctx.fillText(`${state.streakDays} active days • ${verifiedCount} verified records`, 370, 416);
+
+        const boxes = [
+          { label: 'RECORDED REVENUE', val: formatCompactMoney(state.revenue), color: '#10B981', x: 72, y: 542 },
+          { label: 'RECORDED EXPENSES', val: formatCompactMoney(state.expenses), color: '#F59E0B', x: 560, y: 542 },
+          { label: 'NET CASH FLOW', val: formatCompactMoney(netCash), color: '#F8FAFC', x: 72, y: 774 },
+          { label: 'DOCUMENTED RECORDS', val: `${state.totalRecordsCount}`, color: '#F8FAFC', x: 560, y: 774 }
+        ];
+
+        boxes.forEach(b => {
+          ctx.fillStyle = '#111827';
+          ctx.beginPath();
+          ctx.roundRect(b.x, b.y, 448, 194, 24);
+          ctx.fill();
+
+          ctx.fillStyle = '#94A3B8';
+          ctx.font = '600 18px Inter, sans-serif';
+          ctx.fillText(b.label, b.x + 32, b.y + 54);
+
+          ctx.fillStyle = b.color;
+          ctx.font = 'bold 46px Inter, sans-serif';
+          ctx.fillText(b.val, b.x + 32, b.y + 130);
+        });
+
+        ctx.fillStyle = '#64748B';
+        ctx.font = '20px Inter, sans-serif';
+        ctx.fillText('Illustrative completeness indicator, not a credit score or lender assessment.', 72, 1068);
+        ctx.fillText(`Generated ${new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })} • TallyO`, 72, 1110);
+
+        const slug = state.businessName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const link = document.createElement('a');
+        link.download = `tallyo-evidence-card-${slug}.png`;
+        link.href = c.toDataURL('image/png');
+        link.click();
+
+        showToast('PNG Evidence Card downloaded', 'green');
+      } catch (err) {
+        showToast('Could not export PNG card.', 'amber');
+      }
+    }
+
+    function createStatementHtml() {
+      const score = getCompletenessScore();
+      const netCash = state.revenue - state.expenses;
+      const rows = state.transactions.length > 0
+        ? state.transactions.map(tx => `
+            <tr>
+              <td style="padding:8px;border-bottom:1px solid #E2E8F0;font-size:12px;">${tx.timestamp}</td>
+              <td style="padding:8px;border-bottom:1px solid #E2E8F0;font-size:12px;"><strong>${tx.title}</strong><br><span style="color:#64748B;font-size:11px;">${tx.paymentRef || 'No ref'} • ${tx.hasReceipt || tx.receiptImage ? 'Proof attached' : 'No proof'}</span></td>
+              <td style="padding:8px;border-bottom:1px solid #E2E8F0;font-size:12px;text-transform:uppercase;">${tx.status}</td>
+              <td style="padding:8px;border-bottom:1px solid #E2E8F0;font-size:12px;text-align:right;font-weight:700;">${formatExactMoney(tx.amount)}</td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="4" style="padding:14px;text-align:center;color:#64748B;font-size:12px;">No records logged yet.</td></tr>`;
+
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TallyO Operational Evidence Statement — ${state.businessName}</title>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; color: #0F172A; margin: 28px; line-height: 1.45; }
+    .hdr { border-bottom: 2px solid #059669; padding-bottom: 12px; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+    .box { border: 1px solid #E2E8F0; border-radius: 10px; padding: 12px; background: #F8FAFC; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th { text-align: left; font-size: 11px; color: #475569; border-bottom: 2px solid #CBD5E1; padding: 8px; }
+    .foot { margin-top: 16px; font-size: 11px; color: #64748B; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <div style="font-size:11px;font-weight:700;color:#059669;text-transform:uppercase;">TallyO Operational Evidence Statement</div>
+    <h1 style="margin:4px 0;font-size:22px;">${state.businessName}</h1>
+    <div style="font-size:12px;color:#475569;">Owner: ${state.ownerName} • ${state.businessCategory} • ${state.businessLocation} • ${state.reportingPeriod}</div>
+  </div>
+  <div class="grid">
+    <div class="box"><div style="font-size:11px;color:#64748B;">Documentation Completeness</div><div style="font-size:20px;font-weight:800;color:#059669;">${score}%</div></div>
+    <div class="box"><div style="font-size:11px;color:#64748B;">Net Cash Flow</div><div style="font-size:20px;font-weight:800;">${formatExactMoney(netCash)}</div></div>
+    <div class="box"><div style="font-size:11px;color:#64748B;">Recorded Revenue</div><div style="font-size:18px;font-weight:700;">${formatExactMoney(state.revenue)}</div></div>
+    <div class="box"><div style="font-size:11px;color:#64748B;">Recorded Expenses</div><div style="font-size:18px;font-weight:700;">${formatExactMoney(state.expenses)}</div></div>
+  </div>
+  <h2 style="font-size:14px;margin-bottom:4px;">Recorded Activity (${state.totalRecordsCount} total records)</h2>
+  <table>
+    <thead>
+      <tr><th>Time</th><th>Record &amp; Evidence</th><th>Status</th><th style="text-align:right;">Amount</th></tr>
+    </thead>
+    <tbody>${rows}</tbody>
+  </table>
+  <p class="foot">Illustrative completeness indicator, not a credit score or lender assessment. Generated via TallyO.</p>
+</body>
+</html>`;
+    }
+
+    function openStatementPreview() {
+      const score = getCompletenessScore();
+      const netCash = state.revenue - state.expenses;
+      const listHtml = state.transactions.length > 0
+        ? state.transactions.map(tx => `
+            <div class="statement-tx-row">
+              <div style="min-width:0;">
+                <p style="font-weight:600;color:#0F172A;margin:0;" class="truncate">${tx.title}</p>
+                <p style="font-size:10px;color:#64748B;margin:2px 0 0;">${tx.timestamp} • ${tx.paymentRef || 'No ref'} • ${tx.hasReceipt || tx.receiptImage ? 'Proof attached' : 'No proof'}</p>
+              </div>
+              <span style="font-weight:700;color:#0F172A;flex-shrink:0;">${formatExactMoney(tx.amount)}</span>
+            </div>
+          `).join('')
+        : `<p style="font-size:12px;color:#64748B;padding:12px 0;text-align:center;margin:0;">No records logged yet.</p>`;
+
+      openOverlay(`
+        <div id="printable-statement-sheet" class="statement-sheet">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;border-bottom:1px solid #E2E8F0;padding-bottom:12px;">
+            <div>
+              <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#047857;">Operational Evidence Statement</span>
+              <h2 style="font-size:18px;font-weight:800;color:#0F172A;margin:2px 0 0;">${state.businessName}</h2>
+              <p style="font-size:11px;color:#64748B;margin:2px 0 0;">${state.ownerName} • ${state.businessLocation} • ${state.reportingPeriod}</p>
+            </div>
+            <button type="button" onclick="closeOverlay()" class="no-print" style="padding:4px 8px;border-radius:8px;background:#F1F5F9;color:#334155;font-size:12px;font-weight:600;">✕</button>
+          </div>
+
+          <div class="grid-2">
+            <div class="statement-box">
+              <span style="font-size:10px;color:#64748B;display:block;">Completeness</span>
+              <span style="font-size:18px;font-weight:800;color:#047857;">${score}%</span>
+            </div>
+            <div class="statement-box">
+              <span style="font-size:10px;color:#64748B;display:block;">Net Flow</span>
+              <span style="font-size:18px;font-weight:800;color:#0F172A;">${formatCompactMoney(netCash)}</span>
+            </div>
+            <div class="statement-box">
+              <span style="font-size:10px;color:#64748B;display:block;">Revenue</span>
+              <span style="font-size:14px;font-weight:700;color:#0F172A;">${formatExactMoney(state.revenue)}</span>
+            </div>
+            <div class="statement-box">
+              <span style="font-size:10px;color:#64748B;display:block;">Expenses</span>
+              <span style="font-size:14px;font-weight:700;color:#0F172A;">${formatExactMoney(state.expenses)}</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748B;margin:0 0 4px;">Recorded Activity</h3>
+            <div style="max-height:208px;overflow-y:auto;">${listHtml}</div>
+          </div>
+
+          <p style="font-size:10px;color:#64748B;margin:0;">Illustrative completeness indicator, not a credit score or lender assessment.</p>
+
+          <div class="no-print grid-2" style="padding-top:4px;">
+            <button type="button" onclick="window.print()" class="btn-primary native-press" style="padding:10px 12px;box-shadow:none;">
+              Print / Save PDF
+            </button>
+            <button type="button" onclick="downloadStatementHtml()" class="btn-secondary native-press" style="padding:10px 12px;background:#F1F5F9;color:#0F172A;border-color:#E2E8F0;">
+              Download HTML
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function downloadStatementHtml() {
+      try {
+        const html = createStatementHtml();
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const slug = state.businessName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `tallyo-statement-${slug}.html`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Operational Statement HTML downloaded', 'green');
+      } catch (err) {
+        showToast('Could not download HTML statement.', 'amber');
+      }
+    }
+
+    function openModal() {
+      closeWorkspaceDropdown();
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+      state.pendingProof = { dataUrl: null, sizeKb: 0 };
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target && e.target.id === 'modal-backdrop') {
+        closeModal();
+      }
+    }
+
+    function openOverlay(html) {
+      closeWorkspaceDropdown();
+      document.getElementById('overlay-content').innerHTML = html;
+      document.getElementById('overlay-backdrop').classList.remove('hidden');
+    }
+
+    function closeOverlay() {
+      document.getElementById('overlay-backdrop').classList.add('hidden');
+      document.getElementById('overlay-content').innerHTML = '';
+    }
+
+    function handleOverlayBackdropClick(e) {
+      if (e.target && e.target.id === 'overlay-backdrop') {
+        closeOverlay();
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(message, tone = 'neutral') {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      if (toastTimer) clearTimeout(toastTimer);
+
+      let cls = 'toast ';
+      if (tone === 'green') {
+        cls += 'toast--green';
+      } else if (tone === 'amber') {
+        cls += 'toast--amber';
+      } else {
+        cls += 'toast--neutral';
+      }
+
+      el.className = cls;
+      el.style.top = 'calc(16px + var(--safe-top))';
+      el.textContent = message;
+      el.classList.remove('hidden');
+
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2800);
+    }
+
+    const mainScrollEl = document.getElementById('main-content');
+    const stickyHeaderEl = document.getElementById('workspace-header');
+    if (mainScrollEl && stickyHeaderEl) {
+      let scrollTicking = false;
+      mainScrollEl.addEventListener('scroll', () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(() => {
+          stickyHeaderEl.classList.toggle('workspace-header--scrolled', mainScrollEl.scrollTop > 14);
+          scrollTicking = false;
+        });
+      }, { passive: true });
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await initializeFromStorage();
+      applyTheme();
+
+      if (state.hasAccount && state.userWorkspace) {
+        await launchWorkspace(state.activeMode === 'demo' ? 'demo' : 'business');
+      } else {
+        openOnboarding(1);
+      }
+    });
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+        });
+      }
+  </script>
+</body>
+</html>
